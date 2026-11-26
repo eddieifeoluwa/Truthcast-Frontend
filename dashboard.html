@@ -7831,6 +7831,22 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
     <p class="ph-sub">Detects fake pages, fake websites, fake social accounts, unauthorised logo use, and brand misuse across all platforms.</p>
     <div class="ph-actions"><button class="btn btn-em" id="bip-scan-btn" onclick="runBrandIdentityScan()">Run Full Scan</button></div>
   </div>
+  <div class="card" id="bip-official" style="margin-bottom:.9rem"><div class="card-hd"><span class="card-title">Your official accounts</span><span id="bip-off-badge" class="tag tag-dim">Loading…</span></div>
+    <div class="card-body">
+      <div style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6;margin-bottom:10px">The scan looks for look-alikes of these accounts and never flags them. Without them it has to guess your handle, and most results will be unrelated accounts.</div>
+      <div id="bip-off-list" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:10px">
+        <select id="bip-off-plat" aria-label="Platform" style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="x">X</option><option value="facebook">Facebook</option><option value="youtube">YouTube</option><option value="linkedin">LinkedIn</option></select>
+        <input id="bip-off-handle" placeholder="@handle or profile link" onkeydown="if(event.key==='Enter')bipAddHandle()" style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem;flex:1;min-width:150px">
+        <button class="btn btn-em" style="font-size:.68rem" onclick="bipAddHandle(this)">Add account</button>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+        <input id="bip-off-site" placeholder="Official website, e.g. https://yourbrand.com" onkeydown="if(event.key==='Enter')bipSaveSite()" style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem;flex:1;min-width:200px">
+        <button class="btn btn-ghost" style="font-size:.68rem" onclick="bipSaveSite(this)">Save website</button>
+      </div>
+      <div id="bip-off-msg" style="font-family:var(--fm);font-size:.64rem;color:var(--w4);margin-top:8px;min-height:1em"></div>
+    </div>
+  </div>
   <input type="radio" class="tab-inputs" name="bimp" id="bi1" checked>
   <input type="radio" class="tab-inputs" name="bimp" id="bi2">
   <input type="radio" class="tab-inputs" name="bimp" id="bi3">
@@ -34430,6 +34446,7 @@ function loadBrandThreats() {
     threatsList.innerHTML = '<div style="text-align:center;padding:1.5rem 0"><div style="display:inline-block;width:18px;height:18px;border:2px solid rgba(200,241,53,.3);border-top-color:var(--em);border-radius:50%;animation:spin .7s linear infinite;margin-bottom:.5rem"></div><div style="font-family:var(--fm);font-size:.7rem;color:var(--w4)">Scanning for threats…</div></div>';
   }
   var _H = { 'Authorization': 'Bearer ' + tok };
+  if (window._bipOfficial === null) loadBipOfficial();
   Promise.all([
     fetch(API + '/api/v1/identity/threats', { headers: _H }).then(function(r) { return r.json(); }),
     fetch(API + '/api/v1/identity/cron/status', { headers: _H }).then(function(r) { return r.json(); }).catch(function() { return null; })
@@ -34472,13 +34489,15 @@ function loadBrandThreats() {
       var col = COLORS[t.threat_type] || 'var(--amber)';
       var sim = t.similarity_score ? Math.round(t.similarity_score * 100) + '% match' : '';
       var link = t.suspicious_url ? ' <a href="' + t.suspicious_url + '" target="_blank" rel="noopener" style="color:var(--em);font-family:var(--fm);font-size:.62rem">View →</a>' : '';
+      var _off = _bipIsOfficial(t);
       var _id = t.id ? String(t.id).replace(/[^A-Za-z0-9_-]/g, '') : '';
+      if (_off && _id) delete _bipSel[_id];
       var _chk = _id && _bipSel[_id];
       var _rep = t.status === 'reported';
       return '<div class="threat ' + ((t.similarity_score || 0) > 0.7 ? 'critical' : 'warn') + '"' + (_id ? ' data-bip-id="' + _id + '"' : '') + '>'
-        + '<div class="th-top">' + (_id ? '<label style="display:flex;align-items:center;gap:7px;cursor:pointer;flex:1;min-width:0"><input type="checkbox" onchange="bipToggleSel(\'' + _id + '\', this.checked)"' + (_chk ? ' checked' : '') + ' style="accent-color:var(--em);width:14px;height:14px;flex-shrink:0" aria-label="Include in takedown">' : '')
-        + '<span class="th-handle">' + _bipH(t.suspicious_handle || t.platform || 'Unknown') + '</span>' + (_id ? '</label>' : '') + '<span class="th-time">' + (t.detected_at ? new Date(t.detected_at).toLocaleDateString() : 'Recent') + '</span></div>'
-        + '<div class="th-tags"><span class="tag" style="background:rgba(255,80,80,.1);color:' + col + '">' + label + '</span>' + (sim ? '<span class="tag">' + sim + '</span>' : '') + (_rep ? '<span class="tag tag-em">Reported</span>' : '') + '</div>'
+        + '<div class="th-top">' + (_id && !_off ? '<label style="display:flex;align-items:center;gap:7px;cursor:pointer;flex:1;min-width:0"><input type="checkbox" onchange="bipToggleSel(\'' + _id + '\', this.checked)"' + (_chk ? ' checked' : '') + ' style="accent-color:var(--em);width:14px;height:14px;flex-shrink:0" aria-label="Include in takedown">' : '')
+        + '<span class="th-handle">' + _bipH(t.suspicious_handle || t.platform || 'Unknown') + '</span>' + (_id && !_off ? '</label>' : '') + '<span class="th-time">' + (t.detected_at ? new Date(t.detected_at).toLocaleDateString() : 'Recent') + '</span></div>'
+        + '<div class="th-tags"><span class="tag" style="background:rgba(255,80,80,.1);color:' + col + '">' + label + '</span>' + (sim ? '<span class="tag">' + sim + '</span>' : '') + (_rep ? '<span class="tag tag-em">Reported</span>' : '') + (_off ? '<span class="tag tag-em">Your official account — mark Not a threat</span>' : '') + '</div>'
         + '<div class="th-desc">' + _bipH(t.platform || '') + (t.evidence_notes ? ' · ' + _bipH(t.evidence_notes) : '') + link + '</div>'
         + (_id ? '<div class="th-actions">' + (_rep ? '' : '<button onclick="bipSetStatus(\'' + _id + '\',\'reported\', this)" class="th-btn em">✓ I reported it</button>') + '<button onclick="bipSetStatus(\'' + _id + '\',\'ignored\', this)" class="th-btn">✕ Not a threat</button></div>' : '')
         + '</div>';
@@ -34538,6 +34557,16 @@ function loadBrandThreats() {
 function runBrandIdentityScan() {
   var tok = localStorage.getItem('tc_token');
   if (!tok) return;
+  // Don't spend credits on a guessed handle: official accounts come first
+  if (window._bipOfficial === null) { loadBipOfficial().then(function() { if (window._bipOfficial !== null) runBrandIdentityScan(); }); return; }
+  if (!window._bipOfficial.length) {
+    var b0 = document.getElementById('bip1-ivox');
+    if (b0) b0.innerHTML = '<strong>Add your official accounts first.</strong> The scan looks for look-alikes of your real handles. Without them it can only guess, and most results would be unrelated accounts. No credits were used.';
+    _bipOffMsg('Add at least one official account, then run the scan.', true);
+    var card = document.getElementById('bip-official'); if (card) card.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    var hi = document.getElementById('bip-off-handle'); if (hi) setTimeout(function() { hi.focus(); }, 400);
+    return;
+  }
   var btn = document.getElementById('bip-scan-btn');
   if (btn) { btn.textContent = 'Scanning…'; btn.disabled = true; }
   var bubble = document.getElementById('bip1-ivox');
@@ -34595,6 +34624,99 @@ function _bipPlat(t) {
   if (p.indexOf('linkedin') > -1) return 'linkedin';
   return p ? p : 'web';
 }
+
+// ── Official accounts (brand) — feed the impersonation scan ─────────────────
+window._bipOfficial = null; // null = not loaded yet
+var _BIP_PLAT_NAMES = { instagram:'Instagram', tiktok:'TikTok', x:'X', facebook:'Facebook', youtube:'YouTube', linkedin:'LinkedIn' };
+var _BIP_PROFILE = { instagram:'https://www.instagram.com/{h}/', tiktok:'https://www.tiktok.com/@{h}', x:'https://x.com/{h}', facebook:'https://www.facebook.com/{h}', youtube:'https://www.youtube.com/@{h}', linkedin:'https://www.linkedin.com/company/{h}' };
+function _bipOffMsg(t, bad) { var m = document.getElementById('bip-off-msg'); if (m) { m.textContent = t || ''; m.style.color = bad ? 'var(--red)' : 'var(--w4)'; } }
+function _bipParseHandle(raw, plat) {
+  var v = String(raw || '').trim(), guess = '';
+  var m = v.match(/^(?:https?:\/\/)?(?:www\.|m\.)?([a-z0-9.-]+\.[a-z]+)\/(.*)$/i);
+  if (m) {
+    var host = m[1].toLowerCase(), path = m[2].split(/[?#]/)[0].split('/').filter(Boolean);
+    if (host.indexOf('instagram') > -1) guess = 'instagram'; else if (host.indexOf('tiktok') > -1) guess = 'tiktok';
+    else if (host === 'x.com' || host.indexOf('twitter') > -1) guess = 'x'; else if (host.indexOf('facebook') > -1 || host === 'fb.com') guess = 'facebook';
+    else if (host.indexOf('youtube') > -1) guess = 'youtube'; else if (host.indexOf('linkedin') > -1) guess = 'linkedin';
+    if (['company', 'in', 'c', 'channel', 'user', 'pages'].indexOf((path[0] || '').toLowerCase()) > -1) path = path.slice(1);
+    v = path[0] || '';
+  }
+  v = v.replace(/^@+/, '');
+  if (!/^[A-Za-z0-9._-]{2,60}$/.test(v)) return null;
+  return { platform: guess || plat, handle: v };
+}
+function _bipOffRender() {
+  var list = document.getElementById('bip-off-list'), badge = document.getElementById('bip-off-badge');
+  var hs = window._bipOfficial || [];
+  var u = {}; try { u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; } catch(e) {}
+  var site = document.getElementById('bip-off-site');
+  if (site && document.activeElement !== site) site.value = u.source_url || '';
+  if (badge) { badge.textContent = hs.length ? hs.length + ' account' + (hs.length > 1 ? 's' : '') : 'None added'; badge.className = hs.length ? 'tag tag-em' : 'tag tag-red'; }
+  if (!list) return;
+  list.innerHTML = hs.length ? hs.map(function(h) {
+    var id = String(h.id || '').replace(/[^A-Za-z0-9_-]/g, '');
+    return '<span class="tag" style="display:inline-flex;align-items:center;gap:6px;padding:4px 8px">' + _bipH(_BIP_PLAT_NAMES[h.platform] || h.platform) + ' · @' + _bipH(h.handle)
+      + (id ? ' <button onclick="bipRemoveHandle(\'' + id + '\', this)" title="Remove" aria-label="Remove" style="background:none;border:none;color:var(--w4);cursor:pointer;font-size:.8rem;padding:0">×</button>' : '') + '</span>';
+  }).join('') : '<span style="font-family:var(--fm);font-size:.66rem;color:var(--amber)">No official accounts yet. Add at least one before scanning.</span>';
+}
+function loadBipOfficial() {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return Promise.resolve([]);
+  var H = { 'Authorization': 'Bearer ' + tok };
+  return Promise.all([
+    fetch(API + '/api/v1/identity/handles', { headers: H }).then(function(r) { return r.json(); }),
+    fetch(API + '/api/v1/auth/me', { headers: H }).then(function(r) { return r.json(); }).catch(function() { return null; })
+  ]).then(function(p) {
+    window._bipOfficial = (p[0] && p[0].data && p[0].data.handles) || [];
+    var me = p[1] && (p[1].data || p[1]);
+    if (me && 'source_url' in me) { try { var u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; u.source_url = me.source_url || ''; localStorage.setItem('tc_user', JSON.stringify(u)); } catch(e) {} }
+    _bipOffRender();
+    return window._bipOfficial;
+  }).catch(function() { var b = document.getElementById('bip-off-badge'); if (b) b.textContent = 'Could not load'; return window._bipOfficial || []; });
+}
+function bipAddHandle(btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  var inp = document.getElementById('bip-off-handle'), sel = document.getElementById('bip-off-plat');
+  var h = _bipParseHandle(inp && inp.value, sel ? sel.value : 'instagram');
+  if (!h) { _bipOffMsg('Enter a handle like @yourbrand, or paste the profile link.', true); return; }
+  if ((window._bipOfficial || []).some(function(x) { return x.platform === h.platform && String(x.handle).toLowerCase() === h.handle.toLowerCase(); })) { _bipOffMsg('Already added.'); return; }
+  var url = (_BIP_PROFILE[h.platform] || '').replace('{h}', encodeURIComponent(h.handle)) || null;
+  if (btn) btn.disabled = true;
+  fetch(API + '/api/v1/identity/handles', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ platform: h.platform, handle: h.handle, profile_url: url }) })
+    .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function() { if (inp) inp.value = ''; _bipOffMsg('Added ' + (_BIP_PLAT_NAMES[h.platform] || h.platform) + ' @' + h.handle + '.'); return loadBipOfficial(); })
+    .then(function() { loadBrandThreats(); })
+    .catch(function() { _bipOffMsg('Could not add that account. Try again.', true); })
+    .then(function() { if (btn) btn.disabled = false; });
+}
+function bipRemoveHandle(id, btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  if (btn) btn.disabled = true;
+  fetch(API + '/api/v1/identity/handles/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tok } })
+    .then(function(r) { if (!r.ok) throw new Error(r.status); _bipOffMsg('Removed.'); return loadBipOfficial(); })
+    .then(function() { loadBrandThreats(); })
+    .catch(function() { if (btn) btn.disabled = false; _bipOffMsg('Could not remove it. Try again.', true); });
+}
+function bipSaveSite(btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  var inp = document.getElementById('bip-off-site'); var v = String((inp && inp.value) || '').trim();
+  if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
+  if (v && !/^https?:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(v)) { _bipOffMsg('That doesn’t look like a website address.', true); return; }
+  if (btn) btn.disabled = true;
+  fetch(API + '/api/v1/auth/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ source_url: v }) })
+    .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(res) {
+      try { var u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; u.source_url = (res && res.data && res.data.source_url) || v; localStorage.setItem('tc_user', JSON.stringify(u)); } catch(e) {}
+      if (inp) inp.value = v; _bipOffMsg(v ? 'Website saved.' : 'Website removed.');
+    })
+    .catch(function() { _bipOffMsg('Could not save the website. Try again.', true); })
+    .then(function() { if (btn) btn.disabled = false; });
+}
+function _bipIsOfficial(t) {
+  var hs = window._bipOfficial || [], sh = String((t && t.suspicious_handle) || '').replace(/^@+/, '').toLowerCase();
+  if (!sh) return false;
+  var pl = _bipPlat(t);
+  return hs.some(function(h) { return String(h.handle).toLowerCase() === sh && (h.platform === pl || !pl); });
+}
 var _bipSel = {};
 function _bipSelKey() { var u = {}; try { u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; } catch(e) {} return 'tc_bip_sel_' + (u.id || 'me'); }
 try { _bipSel = JSON.parse(localStorage.getItem(_bipSelKey()) || '{}') || {}; } catch(e) { _bipSel = {}; }
@@ -34639,6 +34761,7 @@ function _bipCtx() {
   return {
     brand: u.full_name || '[Brand name]',
     site: u.source_url || localStorage.getItem('tc_source_url') || '[Official website]',
+    official: window._bipOfficial || [],
     email: u.email || '[Contact email]',
     all: all, active: active, loaded: !!window._bipLoaded,
     picked: active.filter(function(t){ return t.id && _bipSel[String(t.id).replace(/[^A-Za-z0-9_-]/g, '')]; })
@@ -34703,7 +34826,7 @@ function bipDmcaTemplate() {
     + 'I am authorised to act on behalf of ' + c.brand + ', the owner of the ' + c.brand + ' name, logo and the content published at ' + c.site + ' and on our official accounts.\n\n'
     + 'The following account(s) or page(s) use our name, logo and/or copyrighted content without permission and present themselves as ' + c.brand + ', which misleads the public:\n\n'
     + list + '\n\n'
-    + 'Original work / official presence: ' + c.site + ' and our official accounts: [list official handles].\n\n'
+    + 'Original work / official presence: ' + c.site + ' and our official accounts: ' + (c.official.length ? c.official.map(function(h){ return (_BIP_PLAT_NAMES[h.platform] || h.platform) + ' @' + h.handle; }).join(', ') : '[list official handles]') + '.\n\n'
     + 'I request that you remove or disable access to the material listed above.\n\n'
     + 'I have a good-faith belief that the use described above is not authorised by ' + c.brand + ', its agent, or the law. '
     + 'The information in this notice is accurate, and under penalty of perjury, I am authorised to act on behalf of the owner of the rights that are allegedly infringed.\n\n'
@@ -34725,9 +34848,11 @@ function bipPlatformReport() {
   var html = keys.map(function(k, gi){
     var info = _BIP_REPORT[k] || [k.charAt(0).toUpperCase() + k.slice(1), ''];
     var items = groups[k];
+    var offH = c.official.filter(function(h){ return h.platform === k; });
+    var offTxt = offH.length ? (offH.length > 1 ? 'our official accounts are ' : 'our official account is ') + offH.map(function(h){ return '@' + h.handle; }).join(', ') : 'our official account is [official @handle]';
     var txt = (k === 'web'
       ? 'Subject: Abuse report — website impersonating ' + c.brand + '\n\nHello,\n\nThe website(s) below impersonate ' + c.brand + ' (official site: ' + c.site + ') and may be used to deceive our customers. Please suspend them or remove the content.\n\n'
-      : 'I am reporting ' + (items.length > 1 ? items.length + ' accounts' : 'an account') + ' on ' + info[0] + ' impersonating ' + c.brand + '. Our official website is ' + c.site + ' and our official account is [official @handle].\n\n')
+      : 'I am reporting ' + (items.length > 1 ? items.length + ' accounts' : 'an account') + ' on ' + info[0] + ' impersonating ' + c.brand + '. Our official website is ' + c.site + ' and ' + offTxt + '.\n\n')
       + items.map(_bipLine).join('\n\n')
       + '\n\n' + (k === 'web' ? 'Thank you,\n[Full name], ' + c.brand + '\n' + c.email : 'These accounts use our brand name and/or logo without permission and could mislead our customers. Please remove them.\n\n[Full name], ' + c.brand + ' — ' + c.email);
     return '<div style="border:1px solid var(--bo);border-radius:8px;padding:10px;margin-bottom:10px">'
