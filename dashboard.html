@@ -34447,6 +34447,7 @@ function loadBrandThreats() {
   }
   var _H = { 'Authorization': 'Bearer ' + tok };
   if (window._bipOfficial === null) loadBipOfficial();
+  if (!window._bipPollChecked) { window._bipPollChecked = true; _bipPollScan(Date.now(), true); }
   Promise.all([
     fetch(API + '/api/v1/identity/threats', { headers: _H }).then(function(r) { return r.json(); }),
     fetch(API + '/api/v1/identity/cron/status', { headers: _H }).then(function(r) { return r.json(); }).catch(function() { return null; })
@@ -34470,7 +34471,7 @@ function loadBrandThreats() {
 
     // IvoxIQ bubble
     var bubble = document.getElementById('bip1-ivox');
-    if (bubble) {
+    if (bubble && !window._bipScanRunning) {
       if (active.length) {
         var top = active[0];
         bubble.innerHTML = '"<strong>Impersonation Watch detected ' + active.length + ' active threat' + (active.length > 1 ? 's' : '') + '.</strong> The most urgent: ' + (top.suspicious_handle || top.platform || 'unknown') + ' on ' + (top.platform || 'unknown platform') + '. These are automatic matches, so some may be unrelated accounts."<br><br><strong>→ Open each one, tick the real ones, and mark the rest “Not a threat”</strong>';
@@ -34554,6 +34555,44 @@ function loadBrandThreats() {
   .catch(function() {});
 }
 
+
+// Scans run in the background on the server (they take several minutes);
+// the page checks back every 10s, and keeps checking if the user leaves and returns.
+var _bipPollTimer = null;
+function _bipPollScan(startedAt, quiet) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  var btn = document.getElementById('bip-scan-btn'), bubble = document.getElementById('bip1-ivox');
+  var say = function(html) { if (bubble) bubble.innerHTML = html; };
+  if (btn) { btn.textContent = 'Scanning…'; btn.disabled = true; }
+  clearTimeout(_bipPollTimer);
+  var tick = function() {
+    fetch(API + '/api/v1/identity/scan/status', { headers: { 'Authorization': 'Bearer ' + tok } })
+    .then(function(r) { return r.json(); })
+    .then(function(res) {
+      var d = (res && res.data) || {};
+      var mins = Math.max(0, Math.round((Date.now() - (d.started_at ? +new Date(d.started_at) : startedAt)) / 60000));
+      window._bipScanRunning = d.status === 'running';
+      if (d.status === 'running') {
+        say('<strong>Scanning…</strong> Checking platforms for accounts and sites using your brand. This usually takes 3–6 minutes' + (mins ? ' (' + mins + ' min so far)' : '') + '. You can leave this page — results will be here when you come back.');
+        _bipPollTimer = setTimeout(tick, 10000); return;
+      }
+      if (btn) { btn.disabled = false; btn.textContent = d.status === 'done' ? '↻ Scan complete' : 'Run Full Scan'; }
+      if (d.status === 'done') {
+        try { localStorage.setItem(_bipScanKey(), String(Date.now())); } catch(e) {}
+        loadBrandThreats();
+      } else if (d.status === 'failed') {
+        say('<strong>Scan failed.</strong> Something went wrong while checking platforms.' + (d.refunded ? ' Your 10 credits were refunded.' : '') + ' Please try again later.');
+      } else if (!quiet) {
+        // idle: the server restarted mid-scan, so we don't know how it ended
+        say('<strong>We lost track of that scan.</strong> Showing the latest saved results. If nothing new appears, run the scan again.');
+        loadBrandThreats();
+      }
+    })
+    .catch(function() { if (window._bipScanRunning || !quiet) _bipPollTimer = setTimeout(tick, 15000); });
+  };
+  tick();
+}
+
 function runBrandIdentityScan() {
   var tok = localStorage.getItem('tc_token');
   if (!tok) return;
@@ -34571,28 +34610,31 @@ function runBrandIdentityScan() {
   if (btn) { btn.textContent = 'Scanning…'; btn.disabled = true; }
   var bubble = document.getElementById('bip1-ivox');
   var say = function(html) { if (bubble) bubble.innerHTML = html; };
-  say('<strong>Scanning…</strong> Checking platforms for accounts and sites using your brand. This can take a minute or two.');
-  fetch(API + '/api/v1/identity/scan', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok } })
+  say('<strong>Starting scan…</strong>');
+  fetch(API + '/api/v1/identity/scan?background=1', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok } })
   .then(function(r) { return r.json().then(function(j) { return { status: r.status, body: j }; }, function() { return { status: r.status, body: {} }; }); })
   .then(function(x) {
-    if (btn) { btn.textContent = 'Run Full Scan'; btn.disabled = false; }
     var det = x.body && x.body.detail;
     if (x.status === 402) {
+      if (btn) { btn.textContent = 'Run Full Scan'; btn.disabled = false; }
       say('<strong>Scan not run.</strong> ' + _bipH((det && det.message) || 'This scan needs a paid plan or credits.'));
       return;
     }
     if (x.status >= 400 || !x.body || x.body.success === false) {
+      if (btn) { btn.textContent = 'Run Full Scan'; btn.disabled = false; }
       say('<strong>Scan failed.</strong> ' + _bipH((det && (det.message || det)) || 'Please try again in a few minutes.'));
       return;
     }
     if (x.body.cooldown) {
       var dl = x.body.data && x.body.data.cooldown_days_remaining;
-      if (btn) btn.textContent = 'Scanned recently';
-      say('<strong>Already scanned this week.</strong> Scans run at most once every 7 days' + (dl ? ' — next one available in ' + dl + ' day' + (dl > 1 ? 's' : '') : '') + '. Showing the latest results.');
-    } else {
-      try { localStorage.setItem(_bipScanKey(), String(Date.now())); } catch(e) {}
-      if (btn) btn.textContent = '↻ Scan complete';
+      if (btn) { btn.textContent = 'Scanned recently'; btn.disabled = false; }
+      say('<strong>Already scanned this week.</strong> Scans run at most once every 7 days' + (dl ? ' — next one available in ' + dl + ' day' + (dl > 1 ? 's' : '') : '') + '. Showing the latest results. No credits were used.');
+      return;
     }
+    if (x.body.running) { _bipPollScan(Date.now()); return; }
+    // Older backend answered synchronously, or results came from the 24h cache
+    if (btn) { btn.textContent = '↻ Scan complete'; btn.disabled = false; }
+    try { localStorage.setItem(_bipScanKey(), String(Date.now())); } catch(e) {}
     loadBrandThreats();
   })
   .catch(function() { if (btn) { btn.textContent = 'Run Full Scan'; btn.disabled = false; } say('<strong>Scan failed.</strong> Could not reach TruthCast. Check your connection and try again.'); });
