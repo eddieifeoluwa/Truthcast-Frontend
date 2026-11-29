@@ -168,6 +168,13 @@ function _lookupCreator(handle) {
         hEl.textContent = '@' + d.handle;
         document.getElementById('targetCard').style.display = 'flex';
         document.getElementById('notFound').classList.remove('visible');
+        if (String(d.creator_type || '').toLowerCase() === 'brand') {
+          var _nm = d.display_name || d.handle;
+          var _esc = function(v) { return String(v).replace(/[&<>"']/g, function(c) { return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+          var h1 = document.querySelector('h1'), sub = document.querySelector('p.sub');
+          if (h1) h1.innerHTML = 'Report a fake <em>' + _esc(_nm) + '</em> account or scam.';
+          if (sub) sub.textContent = 'Seen a fake ' + _nm + ' account, giveaway, support line or website? Report it here. It goes straight to ' + _nm + '\'s team on TruthCast.';
+        }
       } else {
         document.getElementById('targetCard').style.display = 'none';
         document.getElementById('notFound').classList.add('visible');

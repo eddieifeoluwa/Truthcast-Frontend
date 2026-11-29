@@ -7831,7 +7831,44 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
     <p class="ph-sub">Detects fake pages, fake websites, fake social accounts, unauthorised logo use, and brand misuse across all platforms.</p>
     <div class="ph-actions"><button class="btn btn-em" id="bip-scan-btn" onclick="runBrandIdentityScan()">Run Full Scan</button></div>
   </div>
-  <div class="card" id="bip-official" style="margin-bottom:.9rem"><div class="card-hd"><span class="card-title">Your official accounts</span><span id="bip-off-badge" class="tag tag-dim">Loading…</span></div>
+  <input type="radio" class="tab-inputs" name="bimp" id="bi0" checked>
+  <input type="radio" class="tab-inputs" name="bimp" id="bi1">
+  <input type="radio" class="tab-inputs" name="bimp" id="bi2">
+  <input type="radio" class="tab-inputs" name="bimp" id="bi5">
+  <input type="radio" class="tab-inputs" name="bimp" id="bi4">
+  <input type="radio" class="tab-inputs" name="bimp" id="bi3">
+  <div class="tab-group">
+    <div class="tab-labels">
+      <label class="tab-label" for="bi0">🛡️ Overview</label>
+      <label class="tab-label" for="bi1">👤 Fake Accounts</label>
+      <label class="tab-label" for="bi2">🌐 Scams &amp; Fake Sites</label>
+      <label class="tab-label" for="bi5">📣 Customer Reports</label>
+      <label class="tab-label" for="bi4">🔒 Domain Shield</label>
+      <label class="tab-label" for="bi3">™ Logo Misuse</label>
+    </div>
+    <div class="tab-panel" id="bip0">
+      <div class="g4" style="margin-bottom:.9rem">
+        <div class="metric-card"><div class="mc-label">Needs Review</div><div class="mc-val" id="bip0-review">—</div><div class="mc-delta" id="bip0-review-d">Loading…</div></div>
+        <div class="metric-card"><div class="mc-label">High Confidence</div><div class="mc-val" id="bip0-high">—</div><div class="mc-delta" id="bip0-high-d">Strong evidence of impersonation</div></div>
+        <div class="metric-card"><div class="mc-label">Reported</div><div class="mc-val" id="bip0-reported" style="color:var(--em)">—</div><div class="mc-delta">You reported to the platform</div></div>
+        <div class="metric-card"><div class="mc-label">Last Scan</div><div class="mc-val" id="bip0-last" style="font-size:.8rem;padding-top:8px">—</div><div class="mc-delta" id="bip0-last-d">Manual, up to once a week</div></div>
+      </div>
+      <div class="g2">
+        <div class="card"><div class="card-hd"><span class="card-title">Protection checklist</span><span class="tag tag-dim" id="bip0-check-badge">—</span></div>
+          <div class="card-body" id="bip0-check"><div style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6">Loading…</div></div>
+        </div>
+        <div class="card"><div class="card-hd"><span class="card-title">What Impersonation Watch checks</span></div>
+          <div class="card-body" style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6;font-size:.66rem">
+            <div style="margin-bottom:8px"><b style="color:var(--w)">Fake accounts</b> — look-alike handles of your official accounts on Instagram, Facebook, TikTok, X and YouTube. Each match gets a confidence level from the evidence we have.</div>
+            <div style="margin-bottom:8px"><b style="color:var(--w)">Scams</b> — web search for giveaways, fake customer support, fake apps and investment schemes using your name, then an AI review that leaves out news, reviews and scam warnings.</div>
+            <div style="margin-bottom:8px"><b style="color:var(--w)">Fake websites</b> — look-alike domains of your website (Domain Shield).</div>
+            <div style="margin-bottom:8px"><b style="color:var(--w)">Customer reports</b> — fakes your customers send through your report link.</div>
+            <div style="margin-bottom:8px"><b style="color:var(--w)">Clean-up checks</b> — drop matches whose page no longer exists, or whose bio has nothing to do with your brand.</div>
+            <div><b style="color:var(--w3)">Not yet:</b> logo image search, and automatic weekly scans for brands. Run a scan yourself — up to once a week.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card" id="bip-official" style="margin-top:.9rem"><div class="card-hd"><span class="card-title">Your official accounts</span><span id="bip-off-badge" class="tag tag-dim">Loading…</span></div>
     <div class="card-body">
       <div style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6;margin-bottom:10px">The scan looks for look-alikes of these accounts and never flags them. Without them it has to guess your handle, and most results will be unrelated accounts.</div>
       <div id="bip-off-list" style="display:flex;flex-wrap:wrap;gap:6px"></div>
@@ -7841,32 +7878,30 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
         <button class="btn btn-em" style="font-size:.68rem" onclick="bipAddHandle(this)">Add account</button>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
-        <input id="bip-off-site" placeholder="Official website, e.g. https://yourbrand.com" onkeydown="if(event.key==='Enter')bipSaveSite()" style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem;flex:1;min-width:200px">
-        <button class="btn btn-ghost" style="font-size:.68rem" onclick="bipSaveSite(this)">Save website</button>
+        <input id="bip-off-site" placeholder="Official website, e.g. https://yourbrand.com" style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem;flex:1;min-width:200px">
+        <select id="bip-off-country" aria-label="Country" style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem"><option value="">Country…</option><option value="NG">Nigeria</option><option value="GB">United Kingdom</option><option value="US">United States</option><option value="CA">Canada</option><option value="GH">Ghana</option><option value="KE">Kenya</option><option value="ZA">South Africa</option></select>
       </div>
+      <textarea id="bip-off-bio" maxlength="500" placeholder="What your brand does, in a sentence or two (e.g. what you sell and where). Used to drop accounts whose bio has nothing to do with you." style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem;width:100%;min-height:58px;margin-top:8px;resize:vertical;line-height:1.5"></textarea>
+      <div style="display:flex;gap:6px;align-items:center;margin-top:6px"><button class="btn btn-ghost" style="font-size:.68rem" onclick="bipSaveSite(this)">Save details</button><span style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6">Website, country and description</span></div>
       <div id="bip-off-msg" style="font-family:var(--fm);font-size:.64rem;color:var(--w4);margin-top:8px;min-height:1em"></div>
     </div>
   </div>
-  <input type="radio" class="tab-inputs" name="bimp" id="bi1" checked>
-  <input type="radio" class="tab-inputs" name="bimp" id="bi2">
-  <input type="radio" class="tab-inputs" name="bimp" id="bi3">
-  <input type="radio" class="tab-inputs" name="bimp" id="bi4">
-  <div class="tab-group">
-    <div class="tab-labels">
-      <label class="tab-label" for="bi1">🚨 Active Threats</label>
-      <label class="tab-label" for="bi2">🌐 Fake Websites</label>
-      <label class="tab-label" for="bi3">™ Logo Misuse</label>
-      <label class="tab-label" for="bi4">🔒 Domain Shield</label>
     </div>
     <div class="tab-panel" id="bip1">
       <div class="g4" style="margin-bottom:.9rem">
         <div class="metric-card"><div class="mc-label">Active Threats</div><div class="mc-val" id="bip1-count" style="color:var(--em)">—</div><div class="mc-delta" id="bip1-delta">Loading…</div></div>
-        <div class="metric-card"><div class="mc-label">Critical / High</div><div class="mc-val" id="bip1-critical" style="color:var(--red)">—</div><div class="mc-delta" id="bip1-critical-d">Highest severity</div></div>
+        <div class="metric-card"><div class="mc-label">High Confidence</div><div class="mc-val" id="bip1-critical" style="color:var(--red)">—</div><div class="mc-delta" id="bip1-critical-d">Strong evidence</div></div>
         <div class="metric-card"><div class="mc-label">Resolved</div><div class="mc-val" id="bip1-resolved" style="color:var(--em)">—</div><div class="mc-delta" id="bip1-resolved-d">Total closed</div></div>
         <div class="metric-card"><div class="mc-label">Threat Types</div><div class="mc-val" id="bip1-types" style="font-size:.9rem;padding-top:8px">—</div><div class="mc-delta" id="bip1-types-d">Detected categories</div></div>
       </div>
       <div class="g2">
-        <div class="card"><div class="card-hd"><span class="card-title">Active Impersonation Threats</span><span id="bip1-badge" class="tag tag-dim">Loading…</span></div>
+        <div class="card"><div class="card-hd"><span class="card-title">Possible fake accounts</span><span id="bip1-badge" class="tag tag-dim">Loading…</span></div>
+          <div style="padding:10px 14px;border-bottom:1px solid var(--bo);display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <span style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6">Clean up:</span>
+            <button class="btn btn-ghost" style="font-size:.62rem;padding:4px 9px" onclick="bipCheckLinks(this)" title="Open every link and drop the ones that no longer exist">🔗 Check links</button>
+            <button class="btn btn-ghost" style="font-size:.62rem;padding:4px 9px" onclick="bipCheckBios(this)" title="Compare each account's bio with your brand description">📝 Check bios</button>
+            <div id="bip1-cleanmsg" style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6;width:100%"></div>
+          </div>
           <div class="card-body" id="bip1-threats">
             <div style="text-align:center;padding:1.5rem 0"><div style="font-family:var(--fm);font-size:.7rem;color:var(--w4)">Loading threat data…</div></div>
           </div>
@@ -7886,6 +7921,10 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
       </div>
     </div>
     <div class="tab-panel" id="bip2">
+      <div class="card" style="margin-bottom:.9rem"><div class="card-hd"><span class="card-title">Scam posts &amp; fake giveaways</span><span class="tag tag-dim" id="bip2-scam-badge">—</span><button class="btn btn-em" id="bip2-scam-btn" style="font-size:.65rem;padding:4px 10px;margin-left:auto" onclick="bipScanScams(this)">Scan for scams</button></div>
+        <div style="padding:10px 14px;border-bottom:1px solid var(--bo);font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6" id="bip2-scam-sum">Searches the web for giveaways, fake customer support, fake apps and investment schemes using your brand name. Free to run; results are kept for 24 hours.</div>
+        <div class="card-body" id="bip2-scams"><div style="text-align:center;padding:1rem 0;font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6">Loading…</div></div>
+      </div>
       <div class="g4" style="margin-bottom:.9rem">
         <div class="metric-card"><div class="mc-label">Fake Sites Found</div><div class="mc-val" id="bip2-count" style="color:var(--red)">—</div><div class="mc-delta" id="bip2-delta">Loading…</div></div>
         <div class="metric-card"><div class="mc-label">Highest Risk</div><div class="mc-val" id="bip2-severity" style="font-size:.9rem;padding-top:8px">—</div><div class="mc-delta" id="bip2-severity-d">Threat level</div></div>
@@ -7932,6 +7971,28 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
           <div class="card-body" id="bpd-report">
             <div style="font-family:var(--fm);font-size:.72rem;color:var(--w4);line-height:1.6">Domain health analysis appears after running a check.</div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB: Customer Reports -->
+    <div class="tab-panel" id="bip5">
+      <div class="g2">
+        <div class="card"><div class="card-hd"><span class="card-title">Your customer report link</span></div>
+          <div class="card-body">
+            <div style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6;margin-bottom:10px">Share this on your website, help centre and social bios. When a customer reports a fake account or scam, it appears here and in Fake Accounts. No sign-up needed for them.</div>
+            <div id="bip5-url" style="background:var(--s2);border:1px solid var(--bo);border-radius:6px;padding:7px 9px;color:var(--w);font-family:var(--fm);font-size:.7rem;word-break:break-all;color:var(--em)">—</div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+              <button class="btn btn-em" style="font-size:.65rem" onclick="bipReportCopy('link', this)">📋 Copy link</button>
+              <button class="btn btn-ghost" style="font-size:.65rem" onclick="bipReportCopy('msg', this)">💬 Copy message</button>
+              <button class="btn btn-ghost" style="font-size:.65rem" onclick="bipReportQR()">▦ QR code</button>
+              <a class="btn btn-ghost" id="bip5-open" href="#" target="_blank" rel="noopener" style="font-size:.65rem;text-decoration:none">Open page ↗</a>
+            </div>
+            <div id="bip5-qr" style="display:none;margin-top:10px;text-align:center"></div>
+          </div>
+        </div>
+        <div class="card"><div class="card-hd"><span class="card-title">Reports from customers</span><span class="tag tag-dim" id="bip5-badge">—</span></div>
+          <div class="card-body" id="bip5-list"><div style="text-align:center;padding:1rem 0;font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6">Loading…</div></div>
         </div>
       </div>
     </div>
@@ -11434,10 +11495,14 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
 #bo4:checked ~ .tab-group label[for="bo4"] { background: var(--em); color: #050505; font-weight: 700; }
 
 /* IMPERSONATION — bi1..bi4 → bip1..bip4 */
+#bi0:checked ~ .tab-group #bip0,
+#bi5:checked ~ .tab-group #bip5,
 #bi1:checked ~ .tab-group #bip1,
 #bi2:checked ~ .tab-group #bip2,
 #bi3:checked ~ .tab-group #bip3,
 #bi4:checked ~ .tab-group #bip4 { display: block; }
+#bi0:checked ~ .tab-group label[for="bi0"],
+#bi5:checked ~ .tab-group label[for="bi5"],
 #bi1:checked ~ .tab-group label[for="bi1"],
 #bi2:checked ~ .tab-group label[for="bi2"],
 #bi3:checked ~ .tab-group label[for="bi3"],
@@ -34488,19 +34553,19 @@ function loadBrandThreats() {
     function _threatHtml(t) {
       var label = LABELS[t.threat_type] || 'Threat';
       var col = COLORS[t.threat_type] || 'var(--amber)';
-      var sim = t.similarity_score ? Math.round(t.similarity_score * 100) + '% match' : '';
+      var band = _bipBand(t);
       var link = t.suspicious_url ? ' <a href="' + t.suspicious_url + '" target="_blank" rel="noopener" style="color:var(--em);font-family:var(--fm);font-size:.62rem">View →</a>' : '';
       var _off = _bipIsOfficial(t);
       var _id = t.id ? String(t.id).replace(/[^A-Za-z0-9_-]/g, '') : '';
       if (_off && _id) delete _bipSel[_id];
       var _chk = _id && _bipSel[_id];
       var _rep = t.status === 'reported';
-      return '<div class="threat ' + ((t.similarity_score || 0) > 0.7 ? 'critical' : 'warn') + '"' + (_id ? ' data-bip-id="' + _id + '"' : '') + '>'
+      return '<div class="threat ' + (band.strong ? 'critical' : 'warn') + '"' + (_id ? ' data-bip-id="' + _id + '"' : '') + '>'
         + '<div class="th-top">' + (_id && !_off ? '<label style="display:flex;align-items:center;gap:7px;cursor:pointer;flex:1;min-width:0"><input type="checkbox" onchange="bipToggleSel(\'' + _id + '\', this.checked)"' + (_chk ? ' checked' : '') + ' style="accent-color:var(--em);width:14px;height:14px;flex-shrink:0" aria-label="Include in takedown">' : '')
-        + '<span class="th-handle">' + _bipH(t.suspicious_handle || t.platform || 'Unknown') + '</span>' + (_id && !_off ? '</label>' : '') + '<span class="th-time">' + (t.detected_at ? new Date(t.detected_at).toLocaleDateString() : 'Recent') + '</span></div>'
-        + '<div class="th-tags"><span class="tag" style="background:rgba(255,80,80,.1);color:' + col + '">' + label + '</span>' + (sim ? '<span class="tag">' + sim + '</span>' : '') + (_rep ? '<span class="tag tag-em">Reported</span>' : '') + (_off ? '<span class="tag tag-em">Your official account — mark Not a threat</span>' : '') + '</div>'
-        + '<div class="th-desc">' + _bipH(t.platform || '') + (t.evidence_notes ? ' · ' + _bipH(t.evidence_notes) : '') + link + '</div>'
-        + (_id ? '<div class="th-actions">' + (_rep ? '' : '<button onclick="bipSetStatus(\'' + _id + '\',\'reported\', this)" class="th-btn em">✓ I reported it</button>') + '<button onclick="bipSetStatus(\'' + _id + '\',\'ignored\', this)" class="th-btn">✕ Not a threat</button></div>' : '')
+        + '<span class="th-handle">' + _bipH(t.suspicious_handle || t.platform || 'Unknown') + '</span>' + (_id && !_off ? '</label>' : '') + '<span class="th-time">' + ((t.detected_at || t.created_at) ? new Date(t.detected_at || t.created_at).toLocaleDateString() : 'Recent') + '</span></div>'
+        + '<div class="th-tags"><span class="tag" style="background:rgba(255,80,80,.1);color:' + col + '">' + label + '</span>' + '<span class="tag" style="color:' + band.col + '" title="' + _bipH(band.title) + '">' + band.label + '</span>' + (t.detection_layer === 'community' && band.label !== 'Customer report' ? '<span class="tag tag-em">Customer report</span>' : '') + (_rep ? '<span class="tag tag-em">Reported</span>' : '') + (_off ? '<span class="tag tag-em">Your official account — mark Not a threat</span>' : '') + '</div>'
+        + '<div class="th-desc">' + _bipH(t.platform || '') + ' · ' + _bipH(_bipWhy(t)) + link + '</div>'
+        + (_id ? '<div class="th-actions">' + (_rep ? '' : '<button onclick="bipSetStatus(\'' + _id + '\',\'reported\', this)" class="th-btn em">✓ I reported it</button>') + '<button onclick="bipSetStatus(\'' + _id + '\',\'ignored\', this)" class="th-btn">✕ Not a threat</button>' + (_off ? '' : '<button onclick="bipTakedownKit(\'' + _id + '\', this)" class="th-btn">🧰 Takedown kit</button>') + '</div>' : '')
         + '</div>';
     }
 
@@ -34514,16 +34579,18 @@ function loadBrandThreats() {
     }
 
     var resolved = threats.filter(function(t) { return t.status === 'resolved'; });
-    var _lastTs = Math.max(threats.length ? Math.max.apply(null, threats.map(function(t){ return +new Date(t.detected_at||0); })) : 0, _bipScannedAt() || 0, (cron && cron.data && cron.data.last_run_at) ? +new Date(cron.data.last_run_at) : 0);
+    var _lastTs = Math.max(threats.length ? Math.max.apply(null, threats.filter(function(t){ return t.detection_layer !== 'community'; }).map(function(t){ return +new Date(t.detected_at||t.created_at||0) || 0; }).concat([0])) : 0, _bipScannedAt() || 0, (cron && cron.data && cron.data.last_run_at) ? +new Date(cron.data.last_run_at) : 0);
     var lastScanDate = _lastTs ? new Date(_lastTs).toLocaleDateString() : 'Never';
 
     // bip1 — active threats (accounts / voice / deepfake / endorsement)
-    var acct = active.filter(function(t) { return ['fake_account','voice_clone','deepfake','fake_endorsement'].indexOf(t.threat_type) !== -1; });
-    var critical = acct.filter(function(t) { return (t.similarity_score || 0) > 0.7; });
+    var _rank = function(t) { return (t.detection_layer === 'community' ? 1000 : 0) + (+t.fusion_confidence || (t.similarity_score || 0) * 50); };
+    var acct = active.filter(function(t) { return ['fake_account','voice_clone','deepfake'].indexOf(t.threat_type) !== -1; })
+      .sort(function(a, b) { return _rank(b) - _rank(a); });
+    var critical = acct.filter(function(t) { return _bipBand(t).strong; });
     var types = [...new Set(acct.map(function(t){ return (LABELS[t.threat_type] || t.threat_type); }))];
     var _sv = function(id,v,col) { var el=document.getElementById(id); if(el){el.textContent=v; if(col) el.style.color=col;} };
     _sv('bip1-critical',  critical.length,  critical.length  ? 'var(--red)' : 'var(--em)');
-    _sv('bip1-critical-d', critical.length ? 'Needs immediate action' : 'None critical');
+    _sv('bip1-critical-d', critical.length ? 'Check these first' : (acct.length ? 'None — all low or medium' : 'Strong evidence'));
     _sv('bip1-resolved',  resolved.length, 'var(--em)');
     _sv('bip1-types', types.length ? types.slice(0,2).join(', ') : '—');
     _sv('bip1-types-d', types.length > 2 ? '+ ' + (types.length-2) + ' more' : 'Detected categories');
@@ -34550,6 +34617,33 @@ function loadBrandThreats() {
     _sv('bip3-resolved', theftResolved.length, 'var(--em)');
     _sv('bip3-lastscan', lastScanDate);
     _clearOrThreats(document.getElementById('bip3-list'), document.getElementById('bip3-count'), document.getElementById('bip3-delta'), document.getElementById('bip3-badge'), theft, 'No content theft detected');
+    // Scams (fake endorsements / giveaways) → Scams & Fake Sites tab
+    var scams = active.filter(function(t) { return t.threat_type === 'fake_endorsement'; });
+    _clearOrThreats(document.getElementById('bip2-scams'), null, null, document.getElementById('bip2-scam-badge'), scams, 'No scam posts found in the last scam search');
+
+    // Customer reports tab
+    var comm = threats.filter(function(t) { return t.detection_layer === 'community'; });
+    var commActive = comm.filter(function(t) { return t.status !== 'resolved' && t.status !== 'ignored'; });
+    var b5 = document.getElementById('bip5-badge');
+    if (b5) { b5.textContent = comm.length ? comm.length + ' received' : 'None yet'; b5.className = commActive.length ? 'tag tag-red' : 'tag tag-dim'; }
+    var l5 = document.getElementById('bip5-list');
+    if (l5) l5.innerHTML = commActive.length ? commActive.map(_threatHtml).join('')
+      : '<div style="text-align:center;padding:1.2rem 0;font-family:var(--fm);font-size:.68rem;color:var(--w4);line-height:1.6">' + (comm.length ? 'All ' + comm.length + ' customer report' + (comm.length > 1 ? 's have' : ' has') + ' been reviewed.' : 'No reports from customers yet.<br>Share your report link so customers can tell you about fakes.') + '</div>';
+
+    // Overview
+    var reported = threats.filter(function(t) { return t.status === 'reported'; });
+    var toReview = active.filter(function(t) { return t.status !== 'reported'; });
+    var strongAll = active.filter(function(t) { return _bipBand(t).strong; });
+    _sv('bip0-review', toReview.length, toReview.length ? 'var(--amber)' : 'var(--em)');
+    _sv('bip0-review-d', toReview.length ? 'Possible fakes to check' : (scanned ? 'Nothing waiting' : 'No scan yet'));
+    _sv('bip0-high', strongAll.length, strongAll.length ? 'var(--red)' : 'var(--em)');
+    _sv('bip0-high-d', strongAll.length ? 'Check these first' : (active.length ? 'All matches are low or medium' : 'Strong evidence of impersonation'));
+    _sv('bip0-reported', reported.length, 'var(--em)');
+    _sv('bip0-last', lastScanDate);
+    window._bipStats = { scanned: scanned, toReview: toReview.length, comm: comm.length };
+    _bipCheckRender();
+    _bipReportPaint();
+
     _bipPruneSel(); _bipSelBar();
   })
   .catch(function() {});
@@ -34667,6 +34761,171 @@ function _bipPlat(t) {
   return p ? p : 'web';
 }
 
+// ── Confidence band + plain-English reason for a threat ─────────────────────
+function _bipBand(t) {
+  var b = String((t && t.fusion_band) || '').toLowerCase(), c = +((t && t.fusion_confidence) || 0);
+  var title = c ? 'TruthCast confidence ' + Math.round(c) + '% — from name, bio, photo, followers and platform signals' : 'Not enough data to score';
+  if (t && t.detection_layer === 'community' && !b) return { label: 'Customer report', col: 'var(--amber)', strong: false, title: 'Reported by a customer — check it yourself' };
+  if (b === 'critical') return { label: 'Very high confidence', col: 'var(--red)', strong: true, title: title };
+  if (b === 'high') return { label: 'High confidence', col: 'var(--red)', strong: true, title: title };
+  if (b === 'moderate' || b === 'medium') return { label: 'Medium confidence', col: 'var(--amber)', strong: false, title: title };
+  if (b === 'low') return { label: 'Low confidence', col: 'var(--w3)', strong: false, title: title };
+  return { label: 'Unscored', col: 'var(--w4)', strong: false, title: title };
+}
+function _bipWhy(t) {
+  var bits = [];
+  if (t.detection_layer === 'community') bits.push('Reported by a customer through your report link');
+  else if (t.threat_type === 'fake_endorsement') bits.push('Found by web search, flagged by AI review');
+  else if (t.threat_type === 'fake_domain') bits.push('Look-alike of your website address');
+  else if (t.similarity_score) bits.push('Handle looks like yours (' + Math.round(t.similarity_score * 100) + '% name match)');
+  if (t.threat_type === 'fake_account' && t.detection_layer !== 'community') {
+    var miss = [];
+    if (!t.suspicious_bio) miss.push('bio');
+    if (!t.suspicious_profile_pic) miss.push('photo');
+    if (t.suspicious_followers == null) miss.push('followers');
+    if (miss.length) bits.push(miss.length === 3 ? 'nothing else to compare yet — open it to check' : 'no ' + miss.join(' or ') + ' to compare');
+  }
+  var note = String(t.evidence_notes || '').replace(/\[[A-Z]+:[^\]]*\]/g, '').replace(/assumed verified handle/gi, 'name').trim();
+  if (t.detection_layer === 'community' && note) bits.push(note.replace(/^Community report:\s*/i, '“') + (/^Community report:/i.test(note) ? '”' : ''));
+  else if (t.threat_type === 'fake_endorsement' && note) bits.push(note);
+  return bits.join(' · ');
+}
+
+// ── Per-threat takedown kit (GET /identity/threats/{id}/takedown) ───────────
+function bipTakedownKit(id, btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  if (btn) { btn.disabled = true; btn.textContent = 'Loading…'; }
+  fetch(API + '/api/v1/identity/threats/' + encodeURIComponent(id) + '/takedown', { headers: { 'Authorization': 'Bearer ' + tok } })
+  .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(res) {
+    var k = (res && res.data) || {}, f = k.platform_form, cc = k.cybercrime_contact || {};
+    var H = 'font-family:var(--fm);font-size:.64rem;color:var(--w4);text-transform:uppercase;letter-spacing:.06em;margin:14px 0 6px';
+    var html = '';
+    if (f) {
+      html += '<div style="' + H + '">1 · Report it to ' + _bipH(k.platform_label || 'the platform') + '</div>'
+        + '<a href="' + _bipH(f.form_url) + '" target="_blank" rel="noopener" class="btn btn-em" style="font-size:.68rem;text-decoration:none">Open ' + _bipH(f.form_name || 'report form') + ' ↗</a>'
+        + '<ol style="margin:8px 0 0 18px;padding:0;font-family:var(--fm);font-size:.66rem;color:var(--w3);line-height:1.7">' + (f.steps || []).map(function(x) { return '<li>' + _bipH(x) + '</li>'; }).join('') + '</ol>';
+    } else {
+      html += '<div style="' + H + '">1 · Report it</div><div style="font-family:var(--fm);font-size:.66rem;color:var(--w3);line-height:1.6">There’s no single report form for this one. For a website, send the letter below to the site’s host or domain registrar (look them up at <a href="https://lookup.icann.org" target="_blank" rel="noopener" style="color:var(--em)">lookup.icann.org</a>).</div>';
+    }
+    html += '<div style="' + H + '">2 · Paste this into the form</div>' + _bipTextBox('bip-tk-draft', k.draft_report_body || '').replace('min-height:320px', 'min-height:120px')
+      + '<div style="' + H + '">3 · Formal letter (if they don’t act)</div>' + _bipTextBox('bip-tk-letter', k.dmca_letter || '').replace('min-height:320px', 'min-height:200px')
+      + '<div style="' + H + '">If nothing happens</div><ul style="margin:0 0 0 18px;padding:0;font-family:var(--fm);font-size:.66rem;color:var(--w3);line-height:1.7">' + (k.escalation_steps || []).map(function(x) { return '<li>' + _bipH(x) + '</li>'; }).join('') + '</ul>'
+      + (cc.name ? '<div style="margin-top:10px;font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6">Fraud reporting: <a href="' + _bipH(cc.report_url) + '" target="_blank" rel="noopener" style="color:var(--em)">' + _bipH(cc.name) + '</a>' + (cc.phone ? ' · ' + _bipH(cc.phone) : '') + (k.country_known === false ? '<br><span style="color:var(--amber)">Showing Nigeria because no country is set — choose yours in Overview → Your official accounts.</span>' : '') + '</div>' : '')
+      + '<div style="display:flex;gap:6px;margin-top:14px"><button class="btn btn-em" style="font-size:.68rem" onclick="document.getElementById(\'bip-modal\').remove();bipSetStatus(\'' + id + '\',\'reported\')">✓ I reported it</button></div>';
+    _bipModal('🧰 Takedown kit' + (k.impostor_handle ? ' — @' + _bipH(String(k.impostor_handle).replace(/^@+/, '')) : ''), _bipH(k.impostor_url || ''), html);
+  })
+  .catch(function() { _bipModal('🧰 Takedown kit', 'Could not load the takedown kit. Try again in a moment.', ''); })
+  .then(function() { if (btn) { btn.disabled = false; btn.textContent = '🧰 Takedown kit'; } });
+}
+
+// ── Clean-up checks ──────────────────────────────────────────────────────────
+function _bipCleanMsg(h) { var m = document.getElementById('bip1-cleanmsg'); if (m) m.innerHTML = h; }
+function bipCheckLinks(btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  if (btn) btn.disabled = true;
+  _bipCleanMsg('Opening each link… this takes up to a minute.');
+  fetch(API + '/api/v1/identity/threats/verify-all', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok } })
+  .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(res) {
+    var d = (res && res.data) || {};
+    _bipCleanMsg(d.checked ? 'Checked ' + d.checked + ' link' + (d.checked > 1 ? 's' : '') + ': <b style="color:var(--w)">' + (d.broken || 0) + '</b> no longer exist' + (d.broken ? ' and were marked Not a threat' : '') + '. ' + (d.kept || 0) + ' are still live.' : 'Nothing to check — no active matches.');
+    loadBrandThreats();
+  })
+  .catch(function() { _bipCleanMsg('<span style="color:var(--red)">Link check failed. Try again in a moment.</span>'); })
+  .then(function() { if (btn) btn.disabled = false; });
+}
+function bipCheckBios(btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  if (btn) btn.disabled = true;
+  _bipCleanMsg('Comparing bios…');
+  fetch(API + '/api/v1/identity/threats/verify-bios?threshold=0.5', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok } })
+  .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, status: r.status, body: j }; }); })
+  .then(function(x) {
+    if (x.status === 400) { _bipCleanMsg('Add a short description of your brand first (Overview → Your official accounts). The check compares each account’s bio with it.'); return; }
+    if (!x.ok) throw new Error(x.status);
+    var d = (x.body && x.body.data) || {};
+    if (!d.checked) { _bipCleanMsg('Nothing to check — no active matches.'); return; }
+    _bipCleanMsg('Compared ' + d.checked + ': <b style="color:var(--w)">' + (d.dropped || 0) + '</b> had a bio unrelated to your brand and were marked Not a threat.'
+      + (d.insufficient ? ' ' + d.insufficient + ' had no bio to compare — check those yourself.' : ''));
+    loadBrandThreats();
+  })
+  .catch(function() { _bipCleanMsg('<span style="color:var(--red)">Bio check failed. Try again in a moment.</span>'); })
+  .then(function() { if (btn) btn.disabled = false; });
+}
+
+// ── Scam search (POST /identity/scan/endorsement, brand mode) ───────────────
+function bipScanScams(btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  var sum = document.getElementById('bip2-scam-sum');
+  if (btn) { btn.disabled = true; btn.textContent = 'Searching…'; }
+  if (sum) sum.textContent = 'Searching the web and reviewing results… usually under a minute.';
+  fetch(API + '/api/v1/identity/scan/endorsement', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok } })
+  .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then(function(res) {
+    var d = (res && res.data) || {}, n = (d.findings || []).length;
+    if (sum) sum.innerHTML = d.analysis_failed ? '<span style="color:var(--amber)">The search ran but the AI review failed, so nothing was flagged. Try again later.</span>'
+      : _bipH(d.scan_summary || (n ? n + ' possible scam' + (n > 1 ? 's' : '') + ' found.' : 'No scams found.')) + (res.cached ? ' <span style="color:var(--w4)">(saved result from the last 24 hours)</span>' : '');
+    loadBrandThreats();
+  })
+  .catch(function() { if (sum) sum.innerHTML = '<span style="color:var(--red)">Scam search failed. Try again in a moment.</span>'; })
+  .then(function() { if (btn) { btn.disabled = false; btn.textContent = 'Scan for scams'; } });
+}
+
+// ── Customer report link ─────────────────────────────────────────────────────
+function _bipReportUrl() {
+  var u = {}; try { u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; } catch(e) {}
+  var slug = String(u.full_name || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  return slug.length >= 2 ? 'https://truthcast.io/report/@' + slug : 'https://truthcast.io/report';
+}
+function _bipReportPaint() {
+  var url = _bipReportUrl(), el = document.getElementById('bip5-url'), op = document.getElementById('bip5-open');
+  if (el) el.textContent = url;
+  if (op) op.href = url;
+}
+function bipReportCopy(kind, btn) {
+  var u = {}; try { u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; } catch(e) {}
+  var url = _bipReportUrl();
+  var txt = kind === 'msg' ? 'Seen a fake ' + (u.full_name || 'account') + ' account, giveaway or support line? Report it here: ' + url : url;
+  var done = function() { if (btn) feedbackBtn(btn, '✓ Copied'); };
+  if (navigator.clipboard) navigator.clipboard.writeText(txt).then(done, function() { prompt('Copy this:', txt); });
+  else prompt('Copy this:', txt);
+}
+function bipReportQR() {
+  var box = document.getElementById('bip5-qr'); if (!box) return;
+  if (box.style.display !== 'none') { box.style.display = 'none'; return; }
+  var url = _bipReportUrl();
+  var src = 'https://api.qrserver.com/v1/create-qr-code/?size=360x360&margin=10&data=' + encodeURIComponent(url);
+  box.innerHTML = '<img src="' + src + '" alt="QR code for your report link" width="180" height="180" style="background:#fff;border-radius:6px;padding:6px">'
+    + '<div style="margin-top:6px"><a href="' + src + '" download="report-qr.png" target="_blank" rel="noopener" style="font-family:var(--fm);font-size:.62rem;color:var(--em)">Open full size ↗</a></div>';
+  box.style.display = 'block';
+}
+
+// ── Overview checklist ───────────────────────────────────────────────────────
+function _bipCheckRender() {
+  var el = document.getElementById('bip0-check'); if (!el) return;
+  var u = {}; try { u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; } catch(e) {}
+  var hs = window._bipOfficial, st = window._bipStats || {};
+  var go = function(tab, label) { return ' <a href="#" onclick="var r=document.getElementById(\'' + tab + '\');if(r)r.checked=true;return false" style="color:var(--em)">' + label + '</a>'; };
+  var toCard = ' <a href="#" onclick="var c=document.getElementById(\'bip-official\');if(c)c.scrollIntoView({behavior:\'smooth\',block:\'start\'});return false" style="color:var(--em)">Add →</a>';
+  var items = [
+    [hs && hs.length, hs === null ? 'Official accounts — loading…' : (hs.length ? hs.length + ' official account' + (hs.length > 1 ? 's' : '') + ' added' : 'Add your official accounts — the scan looks for look-alikes of them' + toCard)],
+    [!!u.source_url, u.source_url ? 'Website saved' : 'Add your website — used in takedown letters and to skip your own pages' + toCard],
+    [!!(u.bio && u.bio.length >= 10), (u.bio && u.bio.length >= 10) ? 'Brand description saved' : 'Add a short brand description — the bio check needs it' + toCard],
+    [!!u.country, u.country ? 'Country set' : 'Set your country — for the right fraud-reporting contact' + toCard],
+    [!!st.scanned, st.scanned ? 'Scan run' : 'Run your first scan' + go('bi1', 'Fake Accounts →')],
+    [st.scanned && !st.toReview, !st.scanned ? 'Review the matches after your scan' : (st.toReview ? st.toReview + ' match' + (st.toReview > 1 ? 'es' : '') + ' still to review' + go('bi1', 'Review →') : 'All matches reviewed')],
+    [st.comm > 0, st.comm ? st.comm + ' customer report' + (st.comm > 1 ? 's' : '') + ' received' : 'Share your customer report link' + go('bi5', 'Get link →')]
+  ];
+  var done = items.filter(function(i) { return i[0]; }).length;
+  var b = document.getElementById('bip0-check-badge');
+  if (b) { b.textContent = done + ' of ' + items.length; b.className = done === items.length ? 'tag tag-em' : 'tag tag-dim'; }
+  el.innerHTML = items.map(function(i) {
+    return '<div style="display:flex;gap:8px;align-items:flex-start;padding:5px 0;font-family:var(--fm);font-size:.66rem;line-height:1.5;color:' + (i[0] ? 'var(--w3)' : 'var(--w)') + '">'
+      + '<span style="flex-shrink:0;width:14px;color:' + (i[0] ? 'var(--em)' : 'var(--amber)') + '">' + (i[0] ? '✓' : '○') + '</span><span>' + i[1] + '</span></div>';
+  }).join('');
+}
+
 // ── Official accounts (brand) — feed the impersonation scan ─────────────────
 window._bipOfficial = null; // null = not loaded yet
 var _BIP_PLAT_NAMES = { instagram:'Instagram', tiktok:'TikTok', x:'X', facebook:'Facebook', youtube:'YouTube', linkedin:'LinkedIn' };
@@ -34693,6 +34952,8 @@ function _bipOffRender() {
   var u = {}; try { u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; } catch(e) {}
   var site = document.getElementById('bip-off-site');
   if (site && document.activeElement !== site) site.value = u.source_url || '';
+  var bio = document.getElementById('bip-off-bio'); if (bio && document.activeElement !== bio) bio.value = u.bio || '';
+  var cty = document.getElementById('bip-off-country'); if (cty) { var cv = String(u.country || '').toUpperCase(); if (cv === 'UK') cv = 'GB'; cty.value = [].some.call(cty.options || [], function(o) { return o.value === cv; }) ? cv : ''; }
   if (badge) { badge.textContent = hs.length ? hs.length + ' account' + (hs.length > 1 ? 's' : '') : 'None added'; badge.className = hs.length ? 'tag tag-em' : 'tag tag-red'; }
   if (!list) return;
   list.innerHTML = hs.length ? hs.map(function(h) {
@@ -34710,8 +34971,8 @@ function loadBipOfficial() {
   ]).then(function(p) {
     window._bipOfficial = (p[0] && p[0].data && p[0].data.handles) || [];
     var me = p[1] && (p[1].data || p[1]);
-    if (me && 'source_url' in me) { try { var u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; u.source_url = me.source_url || ''; localStorage.setItem('tc_user', JSON.stringify(u)); } catch(e) {} }
-    _bipOffRender();
+    if (me && 'source_url' in me) { try { var u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; u.source_url = me.source_url || ''; u.bio = me.bio || ''; u.country = me.country || ''; localStorage.setItem('tc_user', JSON.stringify(u)); } catch(e) {} }
+    _bipOffRender(); _bipCheckRender();
     return window._bipOfficial;
   }).catch(function() { var b = document.getElementById('bip-off-badge'); if (b) b.textContent = 'Could not load'; return window._bipOfficial || []; });
 }
@@ -34726,7 +34987,7 @@ function bipAddHandle(btn) {
   fetch(API + '/api/v1/identity/handles', { method: 'POST', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ platform: h.platform, handle: h.handle, profile_url: url }) })
     .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function() { if (inp) inp.value = ''; _bipOffMsg('Added ' + (_BIP_PLAT_NAMES[h.platform] || h.platform) + ' @' + h.handle + '.'); return loadBipOfficial(); })
-    .then(function() { loadBrandThreats(); })
+    .then(function() { loadBrandThreats(); _bipCheckRender(); })
     .catch(function() { _bipOffMsg('Could not add that account. Try again.', true); })
     .then(function() { if (btn) btn.disabled = false; });
 }
@@ -34743,14 +35004,19 @@ function bipSaveSite(btn) {
   var inp = document.getElementById('bip-off-site'); var v = String((inp && inp.value) || '').trim();
   if (v && !/^https?:\/\//i.test(v)) v = 'https://' + v;
   if (v && !/^https?:\/\/[a-z0-9-]+(\.[a-z0-9-]+)+(\/\S*)?$/i.test(v)) { _bipOffMsg('That doesn’t look like a website address.', true); return; }
+  var bioEl = document.getElementById('bip-off-bio'), ctyEl = document.getElementById('bip-off-country');
+  var body = { source_url: v };
+  if (bioEl) body.bio = String(bioEl.value || '').trim().slice(0, 500);
+  if (ctyEl && ctyEl.value) body.country = ctyEl.value;
   if (btn) btn.disabled = true;
-  fetch(API + '/api/v1/auth/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify({ source_url: v }) })
+  fetch(API + '/api/v1/auth/profile', { method: 'PATCH', headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + tok }, body: JSON.stringify(body) })
     .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
     .then(function(res) {
-      try { var u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; u.source_url = (res && res.data && res.data.source_url) || v; localStorage.setItem('tc_user', JSON.stringify(u)); } catch(e) {}
-      if (inp) inp.value = v; _bipOffMsg(v ? 'Website saved.' : 'Website removed.');
+      var d = (res && res.data) || {};
+      try { var u = JSON.parse(localStorage.getItem('tc_user') || '{}') || {}; u.source_url = d.source_url != null ? d.source_url : v; if ('bio' in body) u.bio = body.bio; if (d.country != null) u.country = d.country; else if (body.country) u.country = body.country; localStorage.setItem('tc_user', JSON.stringify(u)); } catch(e) {}
+      if (inp) inp.value = v; _bipOffMsg('Details saved.'); _bipCheckRender();
     })
-    .catch(function() { _bipOffMsg('Could not save the website. Try again.', true); })
+    .catch(function() { _bipOffMsg('Could not save. Try again.', true); })
     .then(function() { if (btn) btn.disabled = false; });
 }
 function _bipIsOfficial(t) {
@@ -34816,7 +35082,7 @@ function _bipLine(t, i) {
   return (i + 1) + '. ' + (_BIP_LABELS[t.threat_type] || 'Impersonation') + (pl ? ' on ' + pl : '')
     + (t.suspicious_handle ? ' — @' + String(t.suspicious_handle).replace(/^@+/, '') : '')
     + (t.suspicious_url ? '\n   URL: ' + t.suspicious_url : '')
-    + '\n   First detected: ' + _bipDate(t.detected_at)
+    + '\n   First detected: ' + _bipDate(t.detected_at || t.created_at)
     + (t.evidence_notes ? '\n   Evidence: ' + t.evidence_notes : '');
 }
 function _bipModal(title, sub, bodyHtml) {
@@ -34908,7 +35174,7 @@ function bipPlatformReport() {
 
 function bipEvidencePack() {
   var c = _bipCtx(); if (_bipNeedScan(c) || _bipNeedPick(c, 'evidence pack')) return;
-  var rows = c.picked.slice().sort(function(a, b){ return new Date(b.detected_at || 0) - new Date(a.detected_at || 0); });
+  var rows = c.picked.slice().sort(function(a, b){ return new Date(b.detected_at || b.created_at || 0) - new Date(a.detected_at || a.created_at || 0); });
   if (!rows.length) { _bipModal('⚖️ Legal evidence pack', 'There are no active threats on record, so there is no evidence to compile. Run a scan first.', ''); return; }
   var now = new Date();
   var ref = 'TC-EV-' + now.toISOString().slice(0, 10).replace(/-/g, '') + '-' + rows.length;
@@ -34918,12 +35184,12 @@ function bipEvidencePack() {
       + '<td>' + _bipH(t.suspicious_handle ? '@' + String(t.suspicious_handle).replace(/^@+/, '') : '—') + '</td>'
       + '<td style="word-break:break-all">' + (u ? _bipH(u) + '<br><a href="https://web.archive.org/web/*/' + encodeURI(u) + '">Archived copies</a>' : '—') + '</td>'
       + '<td>' + (t.similarity_score ? Math.round(t.similarity_score * 100) + '%' : '—') + '</td>'
-      + '<td>' + _bipH(t.detected_at ? new Date(t.detected_at).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : '—') + '</td>'
+      + '<td>' + _bipH((t.detected_at || t.created_at) ? new Date(t.detected_at || t.created_at).toISOString().replace('T', ' ').slice(0, 16) + ' UTC' : '—') + '</td>'
       + '<td>' + _bipH(t.status || 'active') + '</td><td>' + _bipH(t.evidence_notes || '') + '</td></tr>';
   }).join('');
   var csv = [['#','Type','Platform','Handle','URL','Match','Detected (UTC)','Status','Evidence','Threat ID']].concat(rows.map(function(t, i){
     return [i + 1, _BIP_LABELS[t.threat_type] || t.threat_type || '', t.platform || '', t.suspicious_handle || '', t.suspicious_url || '',
-      t.similarity_score ? Math.round(t.similarity_score * 100) + '%' : '', t.detected_at || '', t.status || 'active', t.evidence_notes || '', t.id || ''];
+      t.similarity_score ? Math.round(t.similarity_score * 100) + '%' : '', t.detected_at || t.created_at || '', t.status || 'active', t.evidence_notes || '', t.id || ''];
   })).map(function(r){ return r.map(function(v){ return '"' + String(v).replace(/"/g, '""') + '"'; }).join(','); }).join('\n');
   var csvHref = 'data:text/csv;charset=utf-8,' + encodeURIComponent(csv);
   var doc = '<!doctype html><html><head><meta charset="utf-8"><title>Evidence pack ' + ref + '</title><style>'
