@@ -5764,6 +5764,11 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
         <button class="sb-item" id="br-nav-opportunity" onclick="brShow('opportunity')"><span class="sb-item-icon">🤝</span><span class="sb-item-text">Opportunity Engine™</span></button>
         <button class="sb-item" id="br-nav-reports" onclick="brShow('reports')"><span class="sb-item-icon">📄</span><span class="sb-item-text">TrustCast Reports™</span></button>
       </div>
+
+      <div class="sb-section">
+        <div class="sb-section-label" style="color:var(--em);letter-spacing:.18em">Account</div>
+        <button class="sb-item" id="br-nav-credits" onclick="brShow('credits')"><span class="sb-item-icon">💳</span><span class="sb-item-text">Credits</span><span class="sb-badge sbb-em" id="br-credit-balance-badge">0</span></button>
+      </div>
       <div class="sb-bottom">
         <div class="sb-prof">
           <div class="sb-prof-av" id="br-prof-av">GT</div>
@@ -5781,6 +5786,41 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
     </nav>
     <!-- BRAND MAIN -->
     <div class="main" id="br-main">
+
+<!-- ══ BRAND: CREDITS ══ -->
+<div class="section" id="br-credits">
+  <div class="ph">
+    <div class="ph-eyebrow">Brand OS · Credits</div>
+    <h1 class="ph-title">Credits for <em>on-demand scans</em></h1>
+    <p class="ph-sub">Paid plans include these scans. On the Free plan, buy credits once and spend them on any scan. Credits never expire, and a scan that fails is refunded automatically.</p>
+  </div>
+  <div style="max-width:1100px">
+    <div style="background:linear-gradient(135deg,var(--s1) 0%,var(--ink) 100%);border:1px solid var(--em4);border-radius:12px;padding:24px 28px;margin-bottom:28px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px">
+      <div>
+        <div style="font-family:var(--fm);font-size:11px;color:var(--w3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px">Current balance</div>
+        <div style="font-family:var(--fd);font-size:52px;font-weight:500;color:var(--w);line-height:1;letter-spacing:-.02em">
+          <span id="br-credit-balance-val">—</span>
+          <span style="font-family:var(--fm);font-size:14px;color:var(--w3);letter-spacing:.05em;margin-left:6px;font-weight:400">credits</span>
+        </div>
+        <div style="font-family:var(--fm);font-size:12px;color:var(--w4);margin-top:8px" id="br-credit-balance-hint">Credits never expire</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:6px;font-family:var(--fm);font-size:12px;color:var(--w4)">
+        <div>Fake account scan = <span style="color:var(--em)">10 credits</span></div>
+        <div>Logo search = <span style="color:var(--em)">10 credits</span></div>
+        <div>Scam search = <span style="color:var(--em)">5 credits</span></div>
+      </div>
+    </div>
+    <div style="font-family:var(--fm);font-size:11px;color:var(--w3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px">Buy credits</div>
+    <div id="br-credit-packs" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px;margin-bottom:12px">
+      <div style="text-align:center;padding:24px;color:var(--w4);grid-column:1/-1">Loading packs…</div>
+    </div>
+    <div style="font-family:var(--fm);font-size:.64rem;color:var(--w4);margin-bottom:32px">Secure checkout by Stripe. You'll come back here when payment is done.</div>
+    <div style="font-family:var(--fm);font-size:11px;color:var(--w3);letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px">Recent activity</div>
+    <div id="br-credit-history" style="background:var(--s1);border:1px solid var(--bo);border-radius:10px;overflow:hidden">
+      <div style="padding:22px;text-align:center;color:var(--w4);font-family:var(--fm);font-size:.72rem">Loading history…</div>
+    </div>
+  </div>
+</div>
 
 <!-- ══ BRAND: EXECUTIVE OVERVIEW ══ -->
 <div class="section active" id="br-overview">
@@ -13194,7 +13234,8 @@ function crShow(name) {
 // ── Credits section ─────────────────────────────────────────────────────
 var _CREDIT_API = 'https://truthcast-production.up.railway.app/api/v1/credits';
 
-function loadCreditsData() {
+function loadCreditsData(pfx) {
+  pfx = pfx || 'cr';
   var tok = localStorage.getItem('tc_token');
   if (!tok) return;
 
@@ -13205,19 +13246,19 @@ function loadCreditsData() {
       if (!res.success) return;
       var d = res.data || {};
       // Balance widget
-      var val = document.getElementById('cr-credit-balance-val');
+      var val = document.getElementById(pfx + '-credit-balance-val');
       if (val) val.textContent = (d.balance != null ? d.balance : 0);
       // Sidebar badge
-      var sb = document.getElementById('cr-credit-balance-badge');
+      var sb = document.getElementById(pfx + '-credit-balance-badge');
       if (sb) sb.textContent = (d.balance != null ? d.balance : 0);
       // Hint
-      var hint = document.getElementById('cr-credit-balance-hint');
+      var hint = document.getElementById(pfx + '-credit-balance-hint');
       if (hint) {
         if (d.balance > 0) hint.textContent = 'Credits never expire · use them anytime';
-        else hint.textContent = 'Buy your first pack below to unlock Identity Shield on demand';
+        else hint.textContent = pfx === 'br' ? 'Buy a pack below to run scans on demand' : 'Buy your first pack below to unlock Identity Shield on demand';
       }
       // History
-      renderCreditHistory(d.recent_transactions || []);
+      renderCreditHistory(d.recent_transactions || [], pfx);
     })
     .catch(function(){});
 
@@ -13226,13 +13267,14 @@ function loadCreditsData() {
     .then(function(r) { return r.json(); })
     .then(function(res) {
       if (!res.success) return;
-      renderCreditPacks(res.data.packs || []);
+      renderCreditPacks(res.data.packs || [], pfx);
     })
     .catch(function(){});
 }
 
-function renderCreditPacks(packs) {
-  var wrap = document.getElementById('cr-credit-packs');
+function renderCreditPacks(packs, pfx) {
+  pfx = pfx || 'cr';
+  var wrap = document.getElementById(pfx + '-credit-packs');
   if (!wrap) return;
   if (!packs.length) { wrap.innerHTML = '<div style="text-align:center;padding:20px;color:var(--w4)">No packs available</div>'; return; }
   wrap.innerHTML = packs.map(function(p) {
@@ -13250,13 +13292,13 @@ function renderCreditPacks(packs) {
       + '<span style="font-size:15px;vertical-align:top;color:var(--w2);margin-right:2px">£</span>' + p.price_gbp + '</div>'
       + '<div style="font-family:var(--fh);font-size:14px;color:var(--em);font-weight:500;margin-bottom:2px">' + p.credits + ' credits</div>'
       + '<div style="font-family:var(--fm);font-size:10.5px;color:var(--w4);margin-bottom:16px;flex:1">£' + p.per_credit + ' per credit</div>'
-      + '<button onclick="buyCreditPack(\'' + p.id + '\')" style="' + btnStyle + ';padding:9px;border-radius:7px;font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s">Buy ' + p.credits + '</button>'
+      + '<button onclick="buyCreditPack(\'' + p.id + '\', \'' + pfx + '\')" style="' + btnStyle + ';padding:9px;border-radius:7px;font-family:var(--fm);font-size:10.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;transition:opacity .2s">Buy ' + p.credits + '</button>'
       + '</div>';
   }).join('');
 }
 
-function renderCreditHistory(txs) {
-  var wrap = document.getElementById('cr-credit-history');
+function renderCreditHistory(txs, pfx) {
+  var wrap = document.getElementById((pfx || 'cr') + '-credit-history');
   if (!wrap) return;
   if (!txs.length) {
     wrap.innerHTML = '<div style="padding:22px;text-align:center;color:var(--w4);font-family:var(--fm);font-size:.72rem">No activity yet. Purchases and spends will show here.</div>';
@@ -13277,6 +13319,11 @@ function renderCreditHistory(txs) {
       'weekly_brief':  '📻 Weekly brief',
       'advisor':       '🧠 Advisor query',
       'public_check':  '🔎 Public check',
+      'identity_scan_refund': '↩️ Scan refund',
+      'scam_scan':     '🎣 Scam search',
+      'scam_scan_refund': '↩️ Scam search refund',
+      'logo_scan':     '™ Logo search',
+      'logo_scan_refund': '↩️ Logo search refund',
     })[t.action_type] || t.action_type;
     var when = t.created_at ? new Date(t.created_at).toLocaleString() : '';
     return '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 18px;border-bottom:1px solid var(--bo)">'
@@ -13289,10 +13336,10 @@ function renderCreditHistory(txs) {
   }).join('');
 }
 
-function buyCreditPack(packId) {
+function buyCreditPack(packId, pfx) {
   var tok = localStorage.getItem('tc_token');
   if (!tok) { alert('Please log in first.'); return; }
-  var btns = document.querySelectorAll('#cr-credit-packs button');
+  var btns = document.querySelectorAll('#' + (pfx || 'cr') + '-credit-packs button');
   btns.forEach(function(b) { b.disabled = true; b.style.opacity = '.5'; });
 
   fetch(_CREDIT_API + '/purchase', {
@@ -13844,8 +13891,8 @@ function initCreditsBadge() {
     .then(function(r) { return r.json(); })
     .then(function(res) {
       if (!res.success) return;
-      var sb = document.getElementById('cr-credit-balance-badge');
-      if (sb) sb.textContent = (res.data && res.data.balance != null ? res.data.balance : 0);
+      var bal = (res.data && res.data.balance != null ? res.data.balance : 0);
+      ['cr-credit-balance-badge', 'br-credit-balance-badge'].forEach(function(id) { var sb = document.getElementById(id); if (sb) sb.textContent = bal; });
     })
     .catch(function(){});
 }
@@ -13859,6 +13906,10 @@ function initCreditsBadge() {
     setTimeout(function() {
       initCreditsBadge();
       loadCreditsData();
+      loadCreditsData('br');
+      var bsh = document.getElementById('shell-brand');
+      if (bsh && bsh.offsetParent !== null && typeof brShow === 'function') brShow('credits');
+      try { history.replaceState(null, '', window.location.pathname); } catch(e) {}
     }, 2500);
     setTimeout(function() {
       try {
@@ -13897,7 +13948,7 @@ function cspLoadTemplate() { console.log('[Simulator] Load template clicked'); }
 // v1 launch surface = 3 fully-wired sections. Everything else routes
 // to the shared #br-comingsoon panel so the shell reads honest rather
 // than presenting hardcoded GTBank demo data as if it were real.
-var _BR_LIVE_SECTIONS = { overview: true, radar: true, impersonation: true, safety: true, checker: true, reports: true, benchmark: true, opportunity: true, narrative: true, fitmatrix: true, audience: true, campaign: true, perception: true };
+var _BR_LIVE_SECTIONS = { overview: true, radar: true, impersonation: true, safety: true, checker: true, reports: true, benchmark: true, opportunity: true, narrative: true, fitmatrix: true, audience: true, campaign: true, perception: true, credits: true };
 var _BR_SECTION_LABELS = {
   creators: 'Creator Intelligence', audience: 'Audience Alignment',
   campaign: 'Campaign Intelligence', simulator: 'Campaign Simulator',
@@ -13932,6 +13983,7 @@ function brShow(name) {
   if (main) main.scrollTop = 0;
   if (window.innerWidth <= 768) toggleSidebar('brand', true);
   if (name === 'overview') loadBrandOverview();
+  if (name === 'credits') loadCreditsData('br');
   if (name === 'radar') loadBrandRadar();
   if (name === 'impersonation') loadBrandThreats();
   if (name === 'discovery' || name === 'opportunity') loadBrandDiscovery();
@@ -34775,7 +34827,7 @@ function runBrandIdentityScan() {
     var det = x.body && x.body.detail;
     if (x.status === 402) {
       if (btn) { btn.textContent = 'Run Full Scan'; btn.disabled = false; }
-      say('<strong>Scan not run.</strong> ' + _bipH((det && det.message) || 'This scan needs a paid plan or credits.'));
+      say('<strong>Scan not run.</strong> ' + _bipH((det && det.message) || 'This scan needs a paid plan or credits.') + _bipBuyLink());
       return;
     }
     if (x.status >= 400 || !x.body || x.body.success === false) {
@@ -34860,6 +34912,9 @@ function _bipWhy(t) {
 // ── Logo search (Logo Misuse tab) ─────────────────────────────────────────
 window._bipLogos = null; window._bipLogoScan = null;
 function _bipLogoMsg(txt, col) { var m = document.getElementById('bip3-logo-msg'); if (m) { m.textContent = txt || ''; m.style.color = col || 'var(--w4)'; } }
+function _bipBuyLink() {
+  return ' <a href="#" onclick="brShow(\'credits\');return false" style="color:var(--em)">Buy credits →</a>';
+}
 function _bipErr(res, fallback) {
   var d = res && res.detail;
   if (d && typeof d === 'object') d = d.message;
@@ -34916,7 +34971,7 @@ function _bipAutoPaint() {
       + (lr && steps.logo === 'no_logo' ? ' <a href="#" onclick="var r=document.getElementById(\'bi3\');if(r)r.checked=true;return false" style="color:var(--em)">Add your logo →</a>' : '');
     if (d) d.textContent = when ? 'Automatic every Monday · last ' + when : 'Automatic every Monday';
   } else {
-    if (el) el.innerHTML = '<b style="color:var(--w)">Automatic scans</b> — weekly automatic scans and email alerts are included in paid plans. On your plan, run each scan yourself.';
+    if (el) el.innerHTML = '<b style="color:var(--w)">Automatic scans</b> — weekly automatic scans and email alerts are included in paid plans. On your plan, run each scan yourself using credits.' + _bipBuyLink();
     if (d) d.textContent = 'Manual on your plan';
   }
 }
@@ -34987,7 +35042,7 @@ function bipLogoScan(force) {
   .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, status: r.status, j: j }; }); })
   .then(function(x) {
     done();
-    if (!x.ok || !x.j.success) { if (sum) sum.innerHTML = '<span style="color:var(--red)">' + _bipH(_bipErr(x.j, 'Logo search failed. Try again later.')) + '</span>'; return; }
+    if (!x.ok || !x.j.success) { if (sum) sum.innerHTML = '<span style="color:' + (x.status === 402 ? 'var(--amber)' : 'var(--red)') + '">' + _bipH(_bipErr(x.j, 'Logo search failed. Try again later.')) + '</span>' + (x.status === 402 ? _bipBuyLink() : ''); return; }
     window._bipLogoScan = x.j.data; _bipLogoPaint();
     if (x.j.cached && sum) sum.innerHTML += '<br><span style="color:var(--w4)">This is today’s result — searches are kept for 24 hours.</span> <button class="th-btn" style="font-size:.6rem" onclick="bipLogoScan(true)">Search again (10 credits on Free)</button>';
     if (typeof loadBrandThreats === 'function') loadBrandThreats();
@@ -35068,7 +35123,7 @@ function bipScanScams(btn) {
   .then(function(r) { return r.json().catch(function() { return {}; }).then(function(j) { return { ok: r.ok, status: r.status, j: j }; }); })
   .then(function(x) {
     if (x.status === 402) {
-      if (sum) sum.innerHTML = '<span style="color:var(--amber)">' + _bipH(_bipErr(x.j, 'Scam search needs a paid plan or 5 credits.')) + '</span>';
+      if (sum) sum.innerHTML = '<span style="color:var(--amber)">' + _bipH(_bipErr(x.j, 'Scam search needs a paid plan or 5 credits.')) + '</span>' + _bipBuyLink();
       return;
     }
     if (!x.ok) throw new Error(_bipErr(x.j, 'Scam search failed. Try again in a moment.'));
