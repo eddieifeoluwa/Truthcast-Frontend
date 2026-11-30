@@ -7864,7 +7864,8 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
             <div style="margin-bottom:8px"><b style="color:var(--w)">Fake websites</b> — look-alike domains of your website (Domain Shield).</div>
             <div style="margin-bottom:8px"><b style="color:var(--w)">Customer reports</b> — fakes your customers send through your report link.</div>
             <div style="margin-bottom:8px"><b style="color:var(--w)">Clean-up checks</b> — drop matches whose page no longer exists, or whose bio has nothing to do with your brand.</div>
-            <div><b style="color:var(--w3)">Not yet:</b> logo image search, and automatic weekly scans for brands. Run a scan yourself — up to once a week.</div>
+            <div style="margin-bottom:8px"><b style="color:var(--w)">Logo misuse</b> — Google image search for your logo, then an AI review of each page it appears on (Logo Misuse tab).</div>
+            <div><b style="color:var(--w3)">Not yet:</b> automatic weekly scans for brands. Run a scan yourself — up to once a week.</div>
           </div>
         </div>
       </div>
@@ -7939,15 +7940,41 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
     </div>
     <div class="tab-panel" id="bip3">
       <div class="g4" style="margin-bottom:.9rem">
-        <div class="metric-card"><div class="mc-label">Content Theft Cases</div><div class="mc-val" id="bip3-count" style="color:var(--red)">—</div><div class="mc-delta" id="bip3-delta">Loading…</div></div>
-        <div class="metric-card"><div class="mc-label">Platforms Affected</div><div class="mc-val" id="bip3-platforms" style="font-size:.9rem;padding-top:8px">—</div><div class="mc-delta" id="bip3-platforms-d">Unique platforms</div></div>
+        <div class="metric-card"><div class="mc-label">Pages flagged</div><div class="mc-val" id="bip3-count" style="color:var(--w3)">—</div><div class="mc-delta" id="bip3-delta">No search yet</div></div>
+        <div class="metric-card"><div class="mc-label">Pages checked</div><div class="mc-val" id="bip3-checked" style="color:var(--w3)">—</div><div class="mc-delta" id="bip3-checked-d">In your last logo search</div></div>
         <div class="metric-card"><div class="mc-label">Resolved</div><div class="mc-val" id="bip3-resolved" style="color:var(--em)">—</div><div class="mc-delta" id="bip3-resolved-d">Cases closed</div></div>
-        <div class="metric-card"><div class="mc-label">Last Scan</div><div class="mc-val" style="font-size:.8rem;padding-top:8px" id="bip3-lastscan">—</div><div class="mc-delta">Most recent check</div></div>
+        <div class="metric-card"><div class="mc-label">Last search</div><div class="mc-val" style="font-size:.8rem;padding-top:8px" id="bip3-lastscan">—</div><div class="mc-delta">Logo search</div></div>
       </div>
-      <div class="card"><div class="card-hd"><span class="card-title">Logo Misuse — Active Cases</span><span class="tag tag-em" id="bip3-badge">Loading…</span></div>
-        <div class="card-body" id="bip3-list">
-          <div style="text-align:center;padding:1.5rem 0;font-family:var(--fm);font-size:.7rem;color:var(--w4)">Loading content protection scan…</div>
+      <div class="g2" style="margin-bottom:.9rem">
+        <div class="card"><div class="card-hd"><span class="card-title">Your logo</span><span class="tag tag-dim" id="bip3-logo-badge">—</span></div>
+          <div class="card-body">
+            <div style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6;margin-bottom:10px">Add the logo exactly as it appears on your app and social profiles. PNG, JPEG or WebP, up to 3 versions (e.g. full logo and app icon).</div>
+            <div id="bip3-logos" style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px"></div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+              <label class="btn btn-em" style="font-size:.65rem;cursor:pointer;margin:0">⬆ Upload logo<input type="file" id="bip3-file" accept="image/png,image/jpeg,image/webp" style="display:none" onchange="bipLogoUpload(this)"></label>
+              <span style="font-family:var(--fm);font-size:.6rem;color:var(--w4)">or</span>
+              <input id="bip3-url" type="url" placeholder="https://… link to the logo image" style="flex:1;min-width:160px;background:var(--s2);border:1px solid var(--bo);border-radius:5px;padding:6px 8px;color:var(--w);font-family:var(--fm);font-size:.66rem">
+              <button class="btn btn-ghost" style="font-size:.65rem" onclick="bipLogoAddUrl(this)">Add link</button>
+            </div>
+            <div id="bip3-logo-msg" style="font-family:var(--fm);font-size:.62rem;color:var(--w4);margin-top:8px;min-height:1em"></div>
+          </div>
         </div>
+        <div class="card"><div class="card-hd"><span class="card-title">Search the web for your logo</span></div>
+          <div class="card-body">
+            <div style="font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6;margin-bottom:10px">Google image search finds pages showing your logo. TruthCast skips your own website and official accounts, reads the text in each image, and an AI review flags only pages that pretend to be you or use your logo for scams.</div>
+            <button class="btn btn-em" id="bip3-scan-btn" style="font-size:.68rem" onclick="bipLogoScan(false)">🔍 Search for my logo</button>
+            <div id="bip3-scan-sum" style="font-family:var(--fm);font-size:.64rem;color:var(--w3);line-height:1.6;margin-top:10px"></div>
+            <div style="font-family:var(--fm);font-size:.6rem;color:var(--w4);line-height:1.6;margin-top:8px">Costs 10 credits on the Free plan. Results are kept for 24 hours. It only finds images Google has indexed, so a redrawn or heavily edited logo can be missed.</div>
+          </div>
+        </div>
+      </div>
+      <div class="card"><div class="card-hd"><span class="card-title">Pages using your logo</span><span class="tag tag-dim" id="bip3-badge">—</span></div>
+        <div class="card-body" id="bip3-list">
+          <div style="text-align:center;padding:1.5rem 0;font-family:var(--fm);font-size:.7rem;color:var(--w4)">Loading…</div>
+        </div>
+      </div>
+      <div class="card" id="bip3-nf-card" style="margin-top:.9rem;display:none"><div class="card-hd"><span class="card-title">Checked and not flagged</span><span class="tag tag-dim" id="bip3-nf-badge">—</span></div>
+        <div class="card-body" id="bip3-nf" style="padding:0"></div>
       </div>
     </div>
 
@@ -34527,6 +34554,7 @@ function loadBrandThreats() {
   }
   var _H = { 'Authorization': 'Bearer ' + tok };
   if (window._bipOfficial === null) loadBipOfficial();
+  if (window._bipLogos === null) { window._bipLogos = []; loadBipLogos(); }
   if (!window._bipPollChecked) { window._bipPollChecked = true; _bipPollScan(Date.now(), true); }
   Promise.all([
     fetch(API + '/api/v1/identity/threats', { headers: _H }).then(function(r) { return r.json(); }),
@@ -34623,15 +34651,20 @@ function loadBrandThreats() {
     _sv('bip2-lastscan', lastScanDate);
     _clearOrThreats(document.getElementById('bip2-list'), document.getElementById('bip2-count'), document.getElementById('bip2-delta'), document.getElementById('bip2-badge'), doms, 'No fake websites detected');
 
-    // bip3 — content theft / logo misuse
-    var theft = active.filter(function(t) { return t.threat_type === 'content_theft'; });
-    var theftResolved = resolved.filter(function(t){ return t.threat_type === 'content_theft'; });
-    var theftPlatforms = [...new Set(theft.map(function(t){ return t.platform; }).filter(Boolean))];
-    _sv('bip3-platforms', theftPlatforms.length || '—');
-    _sv('bip3-platforms-d', theftPlatforms.length ? theftPlatforms.slice(0,2).join(', ') : 'None detected');
+    // bip3 — pages using the brand's logo (logo search) + other content theft
+    var _isLogo = function(t) { return t.detection_layer === 'logo_search' || t.threat_type === 'content_theft'; };
+    var theft = active.filter(_isLogo).sort(function(a, b) { return _rank(b) - _rank(a); });
+    var theftResolved = resolved.filter(_isLogo);
     _sv('bip3-resolved', theftResolved.length, 'var(--em)');
-    _sv('bip3-lastscan', lastScanDate);
-    _clearOrThreats(document.getElementById('bip3-list'), document.getElementById('bip3-count'), document.getElementById('bip3-delta'), document.getElementById('bip3-badge'), theft, 'No content theft detected');
+    var _ls = window._bipLogoScan;
+    var _lsDone = !!(_ls && _ls.scanned_at);
+    _sv('bip3-count', _lsDone || theft.length ? theft.length : '—', theft.length ? 'var(--red)' : (_lsDone ? 'var(--em)' : 'var(--w3)'));
+    _sv('bip3-delta', theft.length ? '⚠ Review needed' : (_lsDone ? '✓ None flagged' : 'No search yet'));
+    var b3 = document.getElementById('bip3-badge');
+    if (b3) { b3.textContent = theft.length ? theft.length + ' to review' : (_lsDone ? '✓ None flagged' : 'No search yet'); b3.className = theft.length ? 'tag tag-red' : (_lsDone ? 'tag tag-em' : 'tag tag-dim'); }
+    var l3 = document.getElementById('bip3-list');
+    if (l3) l3.innerHTML = theft.length ? theft.map(_threatHtml).join('')
+      : '<div style="text-align:center;padding:1.5rem 0;font-family:var(--fm);font-size:.7rem;color:var(--w4);line-height:1.6">' + (_lsDone ? '✓ No page using your logo was flagged in the last search.' : 'No logo search yet.<br>Add your logo above, then press <b style="color:var(--em)">Search for my logo</b>.') + '</div>';
     // Scams (fake endorsements / giveaways) → Scams & Fake Sites tab
     var scams = active.filter(function(t) { return t.threat_type === 'fake_endorsement'; });
     _clearOrThreats(document.getElementById('bip2-scams'), null, null, document.getElementById('bip2-scam-badge'), scams, 'No scam posts found in the last scam search');
@@ -34780,6 +34813,7 @@ function _bipPlat(t) {
 function _bipBand(t) {
   var b = String((t && t.fusion_band) || '').toLowerCase(), c = +((t && t.fusion_confidence) || 0);
   var title = c ? 'TruthCast confidence ' + Math.round(c) + '% — from name, bio, photo, followers and platform signals' : 'Not enough data to score';
+  if (t && t.detection_layer === 'logo_search') title = 'AI review of a page where Google found your logo — open it to check';
   if (t && t.detection_layer === 'community' && !b) return { label: 'Customer report', col: 'var(--amber)', strong: false, title: 'Reported by a customer — check it yourself' };
   if (b === 'critical') return { label: 'Very high confidence', col: 'var(--red)', strong: true, title: title };
   if (b === 'high') return { label: 'High confidence', col: 'var(--red)', strong: true, title: title };
@@ -34790,10 +34824,11 @@ function _bipBand(t) {
 function _bipWhy(t) {
   var bits = [];
   if (t.detection_layer === 'community') bits.push('Reported by a customer through your report link');
+  else if (t.detection_layer === 'logo_search') bits.push('Uses your logo');
   else if (t.threat_type === 'fake_endorsement') bits.push('Found by web search, flagged by AI review');
   else if (t.threat_type === 'fake_domain') bits.push('Look-alike of your website address');
   else if (t.similarity_score) bits.push('Handle looks like yours (' + Math.round(t.similarity_score * 100) + '% name match)');
-  if (t.threat_type === 'fake_account' && t.detection_layer !== 'community') {
+  if (t.threat_type === 'fake_account' && t.detection_layer !== 'community' && t.detection_layer !== 'logo_search') {
     var miss = [];
     if (!t.suspicious_bio) miss.push('bio');
     if (!t.suspicious_profile_pic) miss.push('photo');
@@ -34802,8 +34837,126 @@ function _bipWhy(t) {
   }
   var note = String(t.evidence_notes || '').replace(/\[[A-Z]+:[^\]]*\]/g, '').replace(/assumed verified handle/gi, 'name').trim();
   if (t.detection_layer === 'community' && note) bits.push(note.replace(/^Community report:\s*/i, '“') + (/^Community report:/i.test(note) ? '”' : ''));
-  else if (t.threat_type === 'fake_endorsement' && note) bits.push(note);
+  else if ((t.threat_type === 'fake_endorsement' || t.detection_layer === 'logo_search') && note) bits.push(note);
   return bits.join(' · ');
+}
+
+// ── Logo search (Logo Misuse tab) ─────────────────────────────────────────
+window._bipLogos = null; window._bipLogoScan = null;
+function _bipLogoMsg(txt, col) { var m = document.getElementById('bip3-logo-msg'); if (m) { m.textContent = txt || ''; m.style.color = col || 'var(--w4)'; } }
+function _bipErr(res, fallback) {
+  var d = res && res.detail;
+  if (d && typeof d === 'object') d = d.message;
+  return d || (res && res.error) || fallback;
+}
+function _bipLogoPaint() {
+  var logos = window._bipLogos || [];
+  var box = document.getElementById('bip3-logos'), badge = document.getElementById('bip3-logo-badge');
+  if (badge) { badge.textContent = logos.length ? logos.length + ' of 3 added' : 'None added'; badge.className = logos.length ? 'tag tag-em' : 'tag tag-amber'; }
+  if (box) box.innerHTML = logos.length ? logos.map(function(l) {
+    var id = String(l.id || '').replace(/[^A-Za-z0-9_-]/g, '');
+    return '<div style="position:relative;width:76px;height:76px;border:1px solid var(--bo);border-radius:6px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden">'
+      + '<img src="' + _bipH(l.url) + '" alt="Your logo" style="max-width:68px;max-height:68px;object-fit:contain" onerror="this.replaceWith(Object.assign(document.createElement(\'span\'),{textContent:\'can’t load\',style:\'font-size:.55rem;color:#888;font-family:monospace\'}))">'
+      + '<button onclick="bipLogoRemove(\'' + id + '\', this)" title="Remove" aria-label="Remove logo" style="position:absolute;top:2px;right:2px;width:18px;height:18px;border-radius:50%;border:none;background:rgba(0,0,0,.65);color:#fff;font-size:.6rem;cursor:pointer;line-height:18px;padding:0">✕</button></div>';
+  }).join('') : '<div style="font-family:var(--fm);font-size:.64rem;color:var(--amber)">No logo yet — add one to search for it.</div>';
+  var btn = document.getElementById('bip3-scan-btn');
+  if (btn && !window._bipLogoBusy) btn.disabled = !logos.length;
+  var ls = window._bipLogoScan, sum = document.getElementById('bip3-scan-sum');
+  _bipSetText('bip3-lastscan', ls && ls.scanned_at ? new Date(ls.scanned_at).toLocaleDateString() : 'Never');
+  _bipSetText('bip3-checked', ls && ls.scanned_at ? (ls.pages_found || 0) : '—');
+  _bipSetText('bip3-checked-d', ls && ls.scanned_at ? (ls.own_skipped || 0) + ' were your own pages' : 'In your last logo search');
+  if (sum && !window._bipLogoBusy) sum.innerHTML = ls && ls.scanned_at ? _bipLogoSummary(ls) : '';
+  var nfc = document.getElementById('bip3-nf-card'), nf = document.getElementById('bip3-nf');
+  var list = (ls && ls.not_flagged) || [];
+  if (nfc) nfc.style.display = list.length ? '' : 'none';
+  _bipSetText('bip3-nf-badge', list.length + ' page' + (list.length === 1 ? '' : 's'));
+  var VL = { legit: 'Fine', unrelated: 'Not your brand', unchecked: 'Not reviewed' };
+  if (nf) nf.innerHTML = list.map(function(x, i) {
+    return '<div style="padding:9px 14px;' + (i < list.length - 1 ? 'border-bottom:1px solid var(--bo);' : '') + 'font-family:var(--fm);font-size:.64rem;line-height:1.5">'
+      + '<span class="tag tag-dim" style="font-size:.56rem;margin-right:6px">' + _bipH(VL[x.verdict] || x.verdict || '') + '</span>'
+      + '<a href="' + _bipH(x.url) + '" target="_blank" rel="noopener" style="color:var(--w2);text-decoration:none">' + _bipH(x.title || x.host || x.url) + ' ↗</a>'
+      + '<div style="color:var(--w4)">' + _bipH(x.host || '') + (x.match === 'similar' ? ' · similar image' : ' · exact copy') + (x.reason ? ' · ' + _bipH(x.reason) : '') + '</div></div>';
+  }).join('');
+}
+function _bipSetText(id, v) { var e = document.getElementById(id); if (e) e.textContent = v; }
+function _bipLogoSummary(ls) {
+  var when = new Date(ls.scanned_at).toLocaleString([], { dateStyle: 'medium', timeStyle: 'short' });
+  var line = 'Last search ' + _bipH(when) + ': Google found your logo on <b style="color:var(--w)">' + (ls.pages_found || 0) + '</b> page' + (ls.pages_found === 1 ? '' : 's') + '. '
+    + (ls.own_skipped ? ls.own_skipped + ' were your own. ' : '')
+    + (ls.reviewed ? 'Of the ' + ls.reviewed + ' reviewed, <b style="color:' + (ls.flagged ? 'var(--red)' : 'var(--em)') + '">' + (ls.flagged || 0) + ' flagged</b>.' : '');
+  if (ls.lens_partial) line += ' <span style="color:var(--amber)">Part of the image search didn’t respond, so results may be incomplete.</span>';
+  return line;
+}
+function loadBipLogos() {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  var H = { 'Authorization': 'Bearer ' + tok };
+  Promise.all([
+    fetch(API + '/api/v1/identity/logos', { headers: H }).then(function(r) { return r.json(); }).catch(function() { return null; }),
+    fetch(API + '/api/v1/identity/scan/logo', { headers: H }).then(function(r) { return r.json(); }).catch(function() { return null; })
+  ]).then(function(p) {
+    window._bipLogos = (p[0] && p[0].data && p[0].data.logos) || [];
+    window._bipLogoScan = (p[1] && p[1].data) || null;
+    _bipLogoPaint();
+    if (window._bipLoaded && typeof loadBrandThreats === 'function' && window._bipLogoScan && !window._bipLogoRepainted) { window._bipLogoRepainted = true; loadBrandThreats(); }
+  });
+}
+function bipLogoUpload(input) {
+  var tok = localStorage.getItem('tc_token'); var f = input && input.files && input.files[0];
+  if (!tok || !f) return;
+  if (f.size > 5 * 1024 * 1024) { _bipLogoMsg('That file is over 5MB — use a smaller PNG.', 'var(--red)'); input.value = ''; return; }
+  var fd = new FormData(); fd.append('file', f);
+  _bipLogoMsg('Uploading…');
+  fetch(API + '/api/v1/identity/logos/upload', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok }, body: fd })
+  .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, j: j }; }); })
+  .then(function(x) {
+    input.value = '';
+    if (!x.ok || !x.j.success) { _bipLogoMsg(_bipErr(x.j, 'Upload failed.'), 'var(--red)'); return; }
+    window._bipLogos = x.j.data.logos || []; _bipLogoPaint(); _bipLogoMsg('Logo added.', 'var(--em)');
+  })
+  .catch(function() { input.value = ''; _bipLogoMsg('Couldn’t reach TruthCast. Try again.', 'var(--red)'); });
+}
+function bipLogoAddUrl(btn) {
+  var tok = localStorage.getItem('tc_token'); var inp = document.getElementById('bip3-url');
+  var url = inp ? inp.value.trim() : '';
+  if (!tok) return;
+  if (!/^https?:\/\//i.test(url)) { _bipLogoMsg('Paste a full image link starting with https://', 'var(--red)'); return; }
+  if (btn) btn.disabled = true; _bipLogoMsg('Checking the link…');
+  fetch(API + '/api/v1/identity/logos/url', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok, 'Content-Type': 'application/json' }, body: JSON.stringify({ url: url }) })
+  .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, j: j }; }); })
+  .then(function(x) {
+    if (btn) btn.disabled = false;
+    if (!x.ok || !x.j.success) { _bipLogoMsg(_bipErr(x.j, 'Couldn’t add that link.'), 'var(--red)'); return; }
+    if (inp) inp.value = '';
+    window._bipLogos = x.j.data.logos || []; _bipLogoPaint(); _bipLogoMsg('Logo added.', 'var(--em)');
+  })
+  .catch(function() { if (btn) btn.disabled = false; _bipLogoMsg('Couldn’t reach TruthCast. Try again.', 'var(--red)'); });
+}
+function bipLogoRemove(id, btn) {
+  var tok = localStorage.getItem('tc_token'); if (!tok || !id) return;
+  if (btn) btn.disabled = true;
+  fetch(API + '/api/v1/identity/logos/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'Authorization': 'Bearer ' + tok } })
+  .then(function(r) { return r.json(); })
+  .then(function(j) { if (j && j.success) { window._bipLogos = j.data.logos || []; _bipLogoPaint(); _bipLogoMsg('Logo removed.'); } else { if (btn) btn.disabled = false; _bipLogoMsg(_bipErr(j, 'Couldn’t remove it.'), 'var(--red)'); } })
+  .catch(function() { if (btn) btn.disabled = false; _bipLogoMsg('Couldn’t reach TruthCast. Try again.', 'var(--red)'); });
+}
+function bipLogoScan(force) {
+  var tok = localStorage.getItem('tc_token'); if (!tok) return;
+  var btn = document.getElementById('bip3-scan-btn'), sum = document.getElementById('bip3-scan-sum');
+  if (!(window._bipLogos || []).length) { if (sum) sum.innerHTML = '<span style="color:var(--amber)">Add your logo first.</span>'; return; }
+  window._bipLogoBusy = true;
+  if (btn) { btn.disabled = true; btn.textContent = '⏳ Searching… (up to a minute)'; }
+  if (sum) sum.innerHTML = 'Searching Google for your logo, reading each image and reviewing the pages…';
+  var done = function() { window._bipLogoBusy = false; if (btn) { btn.disabled = false; btn.textContent = '🔍 Search for my logo'; } };
+  fetch(API + '/api/v1/identity/scan/logo' + (force ? '?force=true' : ''), { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok } })
+  .then(function(r) { return r.json().then(function(j) { return { ok: r.ok, status: r.status, j: j }; }); })
+  .then(function(x) {
+    done();
+    if (!x.ok || !x.j.success) { if (sum) sum.innerHTML = '<span style="color:var(--red)">' + _bipH(_bipErr(x.j, 'Logo search failed. Try again later.')) + '</span>'; return; }
+    window._bipLogoScan = x.j.data; _bipLogoPaint();
+    if (x.j.cached && sum) sum.innerHTML += '<br><span style="color:var(--w4)">This is today’s result — searches are kept for 24 hours.</span> <button class="th-btn" style="font-size:.6rem" onclick="bipLogoScan(true)">Search again (10 credits on Free)</button>';
+    if (typeof loadBrandThreats === 'function') loadBrandThreats();
+  })
+  .catch(function() { done(); if (sum) sum.innerHTML = '<span style="color:var(--red)">Couldn’t reach TruthCast. Check your connection and try again.</span>'; });
 }
 
 // ── Per-threat takedown kit (GET /identity/threats/{id}/takedown) ───────────
