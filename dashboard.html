@@ -7865,7 +7865,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
             <div style="margin-bottom:8px"><b style="color:var(--w)">Customer reports</b> — fakes your customers send through your report link.</div>
             <div style="margin-bottom:8px"><b style="color:var(--w)">Clean-up checks</b> — drop matches whose page no longer exists, or whose bio has nothing to do with your brand.</div>
             <div style="margin-bottom:8px"><b style="color:var(--w)">Logo misuse</b> — Google image search for your logo, then an AI review of each page it appears on (Logo Misuse tab).</div>
-            <div><b style="color:var(--w3)">Not yet:</b> automatic weekly scans for brands. Run a scan yourself — up to once a week.</div>
+            <div id="bip0-auto"><b style="color:var(--w)">Automatic scans</b> — checking…</div>
           </div>
         </div>
       </div>
@@ -7923,7 +7923,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
     </div>
     <div class="tab-panel" id="bip2">
       <div class="card" style="margin-bottom:.9rem"><div class="card-hd"><span class="card-title">Scam posts &amp; fake giveaways</span><span class="tag tag-dim" id="bip2-scam-badge">—</span><button class="btn btn-em" id="bip2-scam-btn" style="font-size:.65rem;padding:4px 10px;margin-left:auto" onclick="bipScanScams(this)">Scan for scams</button></div>
-        <div style="padding:10px 14px;border-bottom:1px solid var(--bo);font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6" id="bip2-scam-sum">Searches the web for giveaways, fake customer support, fake apps and investment schemes using your brand name. Free to run; results are kept for 24 hours.</div>
+        <div style="padding:10px 14px;border-bottom:1px solid var(--bo);font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6" id="bip2-scam-sum">Searches the web for giveaways, fake customer support, fake apps and investment schemes using your brand name. Included in paid plans, or 5 credits per search. Results are kept for 24 hours.</div>
         <div class="card-body" id="bip2-scams"><div style="text-align:center;padding:1rem 0;font-family:var(--fm);font-size:.64rem;color:var(--w4);line-height:1.6">Loading…</div></div>
       </div>
       <div class="g4" style="margin-bottom:.9rem">
@@ -16824,15 +16824,31 @@ function loadEndorsementScan(forceRefresh) {
   var btn = document.getElementById('is-endorse-scan-btn-main');
   if (btn) { btn.textContent = '↻ Scanning…'; btn.disabled = true; }
   var ip5Body = document.getElementById('is-ip5-body');
-  if (ip5Body) ip5Body.innerHTML = '<div style="text-align:center;padding:1.5rem;font-family:var(--fm);font-size:.75rem;color:var(--w4)">Scanning web for fake endorsement claims…</div>';
+  if (ip5Body) ip5Body.innerHTML = '<div style="text-align:center;padding:1.5rem;font-family:var(--fm);font-size:.75rem;color:var(--w4)">' + (forceRefresh ? 'Scanning web for fake endorsement claims…' : 'Loading…') + '</div>';
 
-  fetch('https://truthcast-production.up.railway.app/api/v1/identity/scan/endorsement' + (forceRefresh ? '?force=1' : ''), {
+  fetch('https://truthcast-production.up.railway.app/api/v1/identity/scan/endorsement' + (forceRefresh ? '?force=1' : '?cached_only=1'), {
     method: 'POST',
     headers: { 'Content-Type': 'application/json', 'Authorization': 'Bearer ' + token }
   })
-  .then(function(r) { return r.json(); })
+  .then(function(r) { return r.json().catch(function() { return {}; }).then(function(j) { j._status = r.status; return j; }); })
   .then(function(res) {
     if (btn) { btn.textContent = '™ Scan Fake Endorsements'; btn.disabled = false; }
+    if (res._status === 402) {
+      var dd = (res.detail && typeof res.detail === 'object') ? res.detail : {};
+      if (ip5Body) ip5Body.innerHTML = '<div style="text-align:center;padding:1.5rem 1rem;font-family:var(--fm);font-size:.7rem;color:var(--w4);line-height:1.6">'
+        + (dd.message || 'This search needs Creator Pro or credits.') + '<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
+        + '<button class="btn btn-em" style="font-size:.72rem" onclick="crShow(\'settings\')">Upgrade to Pro →</button>'
+        + '<button class="btn" style="font-size:.72rem" onclick="crShow(\'credits\')">Buy credits</button></div></div>';
+      return;
+    }
+    if (res.success && res.data === null) {
+      if (ip5Body) ip5Body.innerHTML = '<div style="text-align:center;padding:1.5rem 1rem;font-family:var(--fm);font-size:.7rem;color:var(--w4);line-height:1.6">No search run yet. Press <b style="color:var(--w)">™ Scan Fake Endorsements</b> to search the web for posts falsely claiming you endorse them.</div>';
+      return;
+    }
+    if (!res.success) {
+      if (ip5Body) ip5Body.innerHTML = '<div style="text-align:center;padding:1.5rem 1rem;font-family:var(--fm);font-size:.7rem;color:var(--red)">' + (typeof res.detail === 'string' ? res.detail : 'Search failed. Try again in a moment.') + '</div>';
+      return;
+    }
     if (res.success && res.data) {
       localStorage.setItem('tc_endorsement_data', JSON.stringify(res.data));
       localStorage.setItem('tc_endorsement_ts', Date.now().toString());
@@ -34887,13 +34903,33 @@ function _bipLogoSummary(ls) {
   if (ls.lens_partial) line += ' <span style="color:var(--amber)">Part of the image search didn’t respond, so results may be incomplete.</span>';
   return line;
 }
+function _bipAutoPaint() {
+  var a = window._bipAuto, el = document.getElementById('bip0-auto'), d = document.getElementById('bip0-last-d');
+  if (!a) { if (el) el.innerHTML = '<b style="color:var(--w)">Automatic scans</b> — couldn’t load the schedule. Run scans yourself from each tab.'; return; }
+  var lr = a.last_run, when = '';
+  if (lr && lr.ran_at) { try { when = new Date(lr.ran_at).toLocaleDateString(undefined, { day: 'numeric', month: 'short' }); } catch (e) {} }
+  if (a.eligible) {
+    var steps = (lr && lr.steps) || {}, bad = Object.keys(steps).filter(function(k) { return steps[k] === 'failed' || steps[k] === 'review_failed'; });
+    if (el) el.innerHTML = '<b style="color:var(--w)">Automatic scans</b> — every Monday we check fake accounts, scams and (once you add it) your logo, and email you if anything new turns up.'
+      + (when ? ' Last run ' + _bipH(when) + ': ' + (lr.new_threats ? '<b style="color:var(--red)">' + lr.new_threats + ' new</b>' : 'nothing new') + '.' : ' First run is next Monday.')
+      + (bad.length ? ' <span style="color:var(--amber)">Part of the last run didn’t finish, so run those scans yourself to be sure.</span>' : '')
+      + (lr && steps.logo === 'no_logo' ? ' <a href="#" onclick="var r=document.getElementById(\'bi3\');if(r)r.checked=true;return false" style="color:var(--em)">Add your logo →</a>' : '');
+    if (d) d.textContent = when ? 'Automatic every Monday · last ' + when : 'Automatic every Monday';
+  } else {
+    if (el) el.innerHTML = '<b style="color:var(--w)">Automatic scans</b> — weekly automatic scans and email alerts are included in paid plans. On your plan, run each scan yourself.';
+    if (d) d.textContent = 'Manual on your plan';
+  }
+}
 function loadBipLogos() {
   var tok = localStorage.getItem('tc_token'); if (!tok) return;
   var H = { 'Authorization': 'Bearer ' + tok };
   Promise.all([
     fetch(API + '/api/v1/identity/logos', { headers: H }).then(function(r) { return r.json(); }).catch(function() { return null; }),
-    fetch(API + '/api/v1/identity/scan/logo', { headers: H }).then(function(r) { return r.json(); }).catch(function() { return null; })
+    fetch(API + '/api/v1/identity/scan/logo', { headers: H }).then(function(r) { return r.json(); }).catch(function() { return null; }),
+    fetch(API + '/api/v1/identity/brand/auto-scan', { headers: H }).then(function(r) { return r.ok ? r.json() : null; }).catch(function() { return null; })
   ]).then(function(p) {
+    window._bipAuto = (p[2] && p[2].data) || null;
+    _bipAutoPaint();
     window._bipLogos = (p[0] && p[0].data && p[0].data.logos) || [];
     window._bipLogoScan = (p[1] && p[1].data) || null;
     _bipLogoPaint();
@@ -35029,14 +35065,20 @@ function bipScanScams(btn) {
   if (btn) { btn.disabled = true; btn.textContent = 'Searching…'; }
   if (sum) sum.textContent = 'Searching the web and reviewing results… usually under a minute.';
   fetch(API + '/api/v1/identity/scan/endorsement', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok } })
-  .then(function(r) { if (!r.ok) throw new Error(r.status); return r.json(); })
-  .then(function(res) {
-    var d = (res && res.data) || {}, n = (d.findings || []).length;
-    if (sum) sum.innerHTML = d.analysis_failed ? '<span style="color:var(--amber)">The search ran but the AI review failed, so nothing was flagged. Try again later.</span>'
-      : _bipH(d.scan_summary || (n ? n + ' possible scam' + (n > 1 ? 's' : '') + ' found.' : 'No scams found.')) + (res.cached ? ' <span style="color:var(--w4)">(saved result from the last 24 hours)</span>' : '');
+  .then(function(r) { return r.json().catch(function() { return {}; }).then(function(j) { return { ok: r.ok, status: r.status, j: j }; }); })
+  .then(function(x) {
+    if (x.status === 402) {
+      if (sum) sum.innerHTML = '<span style="color:var(--amber)">' + _bipH(_bipErr(x.j, 'Scam search needs a paid plan or 5 credits.')) + '</span>';
+      return;
+    }
+    if (!x.ok) throw new Error(_bipErr(x.j, 'Scam search failed. Try again in a moment.'));
+    var res = x.j, d = (res && res.data) || {}, n = (d.findings || []).length;
+    if (sum) sum.innerHTML = d.analysis_failed ? '<span style="color:var(--amber)">The search ran but the AI review failed, so nothing was flagged.' + (d.refunded ? ' Your credits were refunded.' : '') + ' Try again later.</span>'
+      : _bipH(d.scan_summary || (n ? n + ' possible scam' + (n > 1 ? 's' : '') + ' found.' : 'No scams found.'))
+        + (res.cached ? ' <span style="color:var(--w4)">(saved result from the last 24 hours, no credits used)</span>' : (res.credits_used ? ' <span style="color:var(--w4)">(' + res.credits_used + ' credits used)</span>' : ''));
     loadBrandThreats();
   })
-  .catch(function() { if (sum) sum.innerHTML = '<span style="color:var(--red)">Scam search failed. Try again in a moment.</span>'; })
+  .catch(function(e) { if (sum) sum.innerHTML = '<span style="color:var(--red)">' + _bipH((e && e.message && isNaN(e.message)) ? e.message : 'Scam search failed. Try again in a moment.') + '</span>'; })
   .then(function() { if (btn) { btn.disabled = false; btn.textContent = 'Scan for scams'; } });
 }
 
