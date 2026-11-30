@@ -34731,7 +34731,7 @@ function _bipPollScan(startedAt, quiet) {
       var mins = Math.max(0, Math.round((Date.now() - (d.started_at ? +new Date(d.started_at) : startedAt)) / 60000));
       window._bipScanRunning = d.status === 'running';
       if (d.status === 'running') {
-        say('<strong>Scanning…</strong> Checking platforms for accounts and sites using your brand. This usually takes 3–6 minutes' + (mins ? ' (' + mins + ' min so far)' : '') + '. You can leave this page — results will be here when you come back.');
+        say('<strong>Scanning…</strong> ' + (d.resumed ? 'We updated our servers during your scan, so it picked up again automatically. ' : '') + 'Checking platforms for accounts and sites using your brand. This usually takes 3–6 minutes' + (mins ? ' (' + mins + ' min so far)' : '') + '. You can leave this page — results will be here when you come back.');
         _bipPollTimer = setTimeout(tick, 10000); return;
       }
       if (btn) { btn.disabled = false; btn.textContent = d.status === 'done' ? '↻ Scan complete' : 'Run Full Scan'; }
@@ -34739,7 +34739,7 @@ function _bipPollScan(startedAt, quiet) {
         try { localStorage.setItem(_bipScanKey(), String(Date.now())); } catch(e) {}
         loadBrandThreats();
       } else if (d.status === 'failed') {
-        say('<strong>Scan failed.</strong> Something went wrong while checking platforms.' + (d.refunded ? ' Your 10 credits were refunded.' : '') + ' Please try again later.');
+        say('<strong>Scan didn’t finish.</strong> ' + (d.interrupted ? 'A server update cut it off and it couldn’t be resumed.' : 'Something went wrong while checking platforms.') + (d.refunded ? ' Your 10 credits were refunded.' : '') + ' Please run it again.');
       } else if (!quiet) {
         // idle: the server restarted mid-scan, so we don't know how it ended
         say('<strong>We lost track of that scan.</strong> Showing the latest saved results. If nothing new appears, run the scan again.');
