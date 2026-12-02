@@ -911,7 +911,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
       <span id="cr-founding-star" style="display:none;font-family:var(--fm);font-size:.62rem;font-weight:700;letter-spacing:.08em;color:#ffd45a;background:linear-gradient(135deg,rgba(255,196,77,.16),rgba(200,241,53,.08));border:1px solid rgba(255,196,77,.32);padding:3px 9px;border-radius:99px;align-items:center;gap:5px;box-shadow:0 0 12px rgba(255,196,77,.18)" title="Founding Member · TruthCast OS">
         <span style="font-size:.7rem;color:#ffd45a;text-shadow:0 0 6px rgba(255,196,77,.6)">★</span>FOUNDER<span id="cr-founding-star-num" style="display:none;opacity:.78;font-weight:600">·#—</span>
       </span>
-      <span class="tb-badge" id="cr-badge">Creator Pro</span>
+      <span class="tb-badge" id="cr-badge">Standard</span>
       <div class="tb-av" id="cr-av">EO</div>
     </div>
   </div>
@@ -982,10 +982,10 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
       </div>
       <!-- Free-plan upgrade nudge — hidden for paid users -->
       <div id="cr-upgrade-nudge" style="display:none;margin:0 10px 10px;background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.22);border-radius:8px;padding:12px">
-        <div style="font-size:.72rem;font-weight:600;color:#00C896;margin-bottom:4px">Unlock Creator Pro</div>
-        <div style="font-family:'SF Mono','Fira Code',monospace;font-size:.62rem;color:rgba(255,255,255,.5);line-height:1.5;margin-bottom:10px">Unlimited scans · verified badge · weekly briefs · brand monitor</div>
-        <button onclick="doUpgrade('creator_pro')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:8px;font-size:.7rem;font-weight:600;cursor:pointer;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'" id="cr-upgrade-btn">Upgrade · £24.99/mo →</button>
-        <div id="cr-upgrade-trial-note" style="display:none;font-family:'SF Mono','Fira Code',monospace;font-size:.58rem;color:rgba(255,255,255,.45);text-align:center;margin-top:5px">Then £24.99/mo · cancel anytime before</div>
+        <div style="font-size:.72rem;font-weight:600;color:#00C896;margin-bottom:4px">Unlock Standard</div>
+        <div style="font-family:'SF Mono','Fira Code',monospace;font-size:.62rem;color:rgba(255,255,255,.5);line-height:1.5;margin-bottom:10px">Identity protection · unlimited scans · weekly briefs · alerts</div>
+        <button onclick="doUpgrade('creator_pro')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:8px;font-size:.7rem;font-weight:600;cursor:pointer;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'" id="cr-upgrade-btn">Upgrade · £19.99/mo →</button>
+        <div id="cr-upgrade-trial-note" style="display:none;font-family:'SF Mono','Fira Code',monospace;font-size:.58rem;color:rgba(255,255,255,.45);text-align:center;margin-top:5px">Then £19.99/mo · cancel anytime before</div>
         <button onclick="openRedeemCodeModal()" style="width:100%;margin-top:6px;background:transparent;color:#00C896;border:1px solid rgba(0,200,150,.3);border-radius:5px;padding:7px;font-size:.66rem;font-weight:500;cursor:pointer;letter-spacing:.04em">Have a founding code?</button>
       </div>
       <!-- Founding-member badge — shown when user has redeemed a code -->
@@ -1002,7 +1002,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
       <div class="sb-bottom">
         <div class="sb-prof">
           <div class="sb-prof-av" id="cr-prof-av">EO</div>
-          <div><div class="sb-prof-name" id="cr-prof-name">Your Name</div><div class="sb-prof-plan">Creator Pro · TruthCast</div></div>
+          <div><div class="sb-prof-name" id="cr-prof-name">Your Name</div><div class="sb-prof-plan">Standard · TruthCast</div></div>
         </div>
       </div>
       <div style="padding:10px 14px;border-top:1px solid var(--bo);margin-top:auto">
@@ -1048,7 +1048,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
             <div style="font-family:var(--fd);font-size:1rem;color:var(--w)">Join the Founder Circle</div>
             <span id="cc-founder-spots" style="font-family:var(--fm);font-size:.58rem;color:#ffd45a;background:rgba(255,196,77,.12);border:1px solid rgba(255,196,77,.4);padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.05em">Loading…</span>
           </div>
-          <div style="font-family:var(--fm);font-size:.7rem;color:var(--w3);line-height:1.55;margin-bottom:12px">One-time <b style="color:#ffd45a">£99</b> for <b style="color:var(--w)">lifetime Creator Pro</b> (future price £24.99/mo). Unlimited Identity Shield scans, 100 bonus credits, golden ★ badge on your public passport, and direct line to the founder. First 100 members only — permanent narrative advantage.</div>
+          <div style="font-family:var(--fm);font-size:.7rem;color:var(--w3);line-height:1.55;margin-bottom:12px">One-time <b style="color:#ffd45a">£99</b> for <b style="color:var(--w)">lifetime Standard</b> (future price £19.99/mo). Unlimited Identity Shield scans, 100 bonus credits, golden ★ badge on your public passport, and direct line to the founder. First 100 members only — permanent narrative advantage.</div>
           <div style="display:flex;gap:8px;flex-wrap:wrap">
             <button class="btn" style="background:linear-gradient(135deg,#ffd45a,#ff9f43);color:#0a0a0a;font-weight:800;border:none;font-size:.72rem;padding:9px 16px" onclick="_startFounderCircleCheckout()">Claim your spot — £99 →</button>
             <button class="btn btn-ghost" style="font-size:.68rem;padding:9px 14px;color:var(--w4)" onclick="_ccDismissFounder()" title="Hide for this session">Maybe later</button>
@@ -2883,7 +2883,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
                 <button onclick="shareRef('twitter')" class="btn btn-ghost" style="flex:1;font-size:.6rem;padding:6px">𝕏 X / Twitter</button>
                 <button onclick="shareRef('email')" class="btn btn-ghost" style="flex:1;font-size:.6rem;padding:6px">📧 Email</button>
               </div>
-              <div style="font-family:var(--fm);font-size:.58rem;color:var(--w4);margin-top:8px;line-height:1.5">£10 credit per Creator Pro signup · 15% of MRR for referred brands (12 months)</div>
+              <div style="font-family:var(--fm);font-size:.58rem;color:var(--w4);margin-top:8px;line-height:1.5">£10 credit per Standard signup · 15% of MRR for referred brands (12 months)</div>
             </div>
 
             <!-- Passport analytics micro-card -->
@@ -3907,7 +3907,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
           <div class="card">
             <div class="card-hd">
               <span class="card-title">🔬 Deep Dive Investigation</span>
-              <span class="tag tag-em">Creator Pro</span>
+              <span class="tag tag-em">Standard</span>
             </div>
             <div class="card-body">
               <div style="font-size:.8rem;color:var(--w3);line-height:1.6;margin-bottom:.9rem">Full evidence trail · Bias detection · Source credibility · Narrative analysis · Complete investigation report</div>
@@ -4795,7 +4795,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
         <div class="card-body">
           <div style="background:var(--em3);border:1px solid rgba(200,241,53,.2);border-radius:4px;padding:12px;margin-bottom:.9rem;text-align:center">
             <div style="font-family:var(--fm);font-size:.62rem;color:var(--em);letter-spacing:.1em;margin-bottom:3px">CURRENT PLAN</div>
-            <div style="font-family:var(--fd);font-size:1.3rem;color:var(--em)">Creator Pro</div>
+            <div style="font-family:var(--fd);font-size:1.3rem;color:var(--em)">Standard</div>
             <div style="font-family:var(--fm);font-size:.65rem;color:var(--w4)">Unlimited commands · All alerts</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:.9rem">
@@ -5386,7 +5386,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
       <!-- CREATOR PROFILE TYPE SELECTOR -->
       <div class="card" style="margin-bottom:1rem">
         <div class="card-hd">
-          <span class="card-title">Creator Profile</span>
+          <span class="card-title">Standardfile</span>
           <span id="cpt-saved-tag" style="display:none;font-family:var(--fm);font-size:.6rem;color:var(--em);background:var(--em3);border:1px solid rgba(200,241,53,.2);border-radius:99px;padding:2px 9px">Saved ✓</span>
         </div>
         <div class="card-body">
@@ -5613,7 +5613,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
     <div>
       <div class="sec-eyebrow">ADMIN · FOUNDING CODES</div>
       <h1 class="sec-title">Generate <em>founding-member</em> access codes</h1>
-      <p class="sec-desc">Codes grant Creator Pro for a fixed duration without payment. Distribute via the redeem URL — recipients sign up and the modal auto-opens pre-filled.</p>
+      <p class="sec-desc">Codes grant Standard for a fixed duration without payment. Distribute via the redeem URL — recipients sign up and the modal auto-opens pre-filled.</p>
     </div>
   </div>
   <div style="display:grid;grid-template-columns:1fr 1.5fr;gap:18px;margin-top:1.25rem">
@@ -6386,7 +6386,7 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
     <div class="tab-labels">
       <label class="tab-label" for="bc1">🔍 Search &amp; Filter</label>
       <label class="tab-label" for="bc2">🤝 Partnership CRM</label>
-      <label class="tab-label" for="bc3">📊 Creator Profiles</label>
+      <label class="tab-label" for="bc3">📊 Standardfiles</label>
       <label class="tab-label" for="bc4">⚖️ Political/Tribal Filter <span class="tag tag-em" style="margin-left:5px;font-size:.55rem;padding:1px 5px">New</span></label>
     </div>
     <div class="tab-panel" id="bcp1">
@@ -11894,22 +11894,21 @@ function loadBillingData() {
           '<div style="font-family:var(--fm);font-size:.65rem;color:var(--w4)">Limited scans · Basic features</div>' +
         '</div>' +
         '<div style="background:rgba(0,200,150,.07);border:1px solid rgba(0,200,150,.2);border-radius:4px;padding:12px;margin-bottom:.9rem">' +
-          '<div style="font-size:.72rem;font-weight:600;color:#00C896;margin-bottom:5px">Unlock Creator Pro</div>' +
-          '<div style="font-size:.72rem;color:var(--w3);line-height:1.6;margin-bottom:10px">Unlimited scans · Verified badge · Weekly briefs · Identity Shield · Full Reputation DNA</div>' +
-          (_trialOk
-            ? '<button onclick="doUpgrade(\'creator_pro\')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:9px;font-size:.75rem;font-weight:700;cursor:pointer">Start ' + _trialDays + '-day free trial →</button>' +
-              '<div style="font-family:var(--fm);font-size:.62rem;color:var(--w4);text-align:center;margin-top:6px">Then <span data-price-gbp="24.99">£24.99</span>/mo. Cancel before the trial ends and you pay nothing.</div>'
-            : '<button onclick="doUpgrade(\'creator_pro\')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:9px;font-size:.75rem;font-weight:700;cursor:pointer">Upgrade to Creator Pro — <span data-price-gbp="24.99">£24.99</span>/mo →</button>') +
+          _billOffer('creator_pro', 'Standard', '19.99', 'Identity protection · Unlimited scans · Weekly briefs · Alerts', _trialOk, _trialDays, true) +
+        '</div>' +
+        '<div style="background:rgba(255,255,255,.03);border:1px solid var(--bo);border-radius:4px;padding:12px;margin-bottom:.9rem">' +
+          _billOffer('creator_silver', 'Starter', '9', 'Full dashboard · Perception mapping · 3 full scans a day', _trialOk, _trialDays, false) +
         '</div>';
     } else {
-      var planLabel = plan === 'creator_pro' ? 'Creator Pro' : plan.replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+      var planLabel = _PLAN_NAMES[plan] || plan.replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
+      var _planPrice = _PLAN_PRICES[plan];
       planBody.innerHTML =
         '<div style="background:var(--em3);border:1px solid rgba(200,241,53,.2);border-radius:4px;padding:14px;text-align:center;margin-bottom:.9rem">' +
           '<div style="font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--em);margin-bottom:4px">ACTIVE PLAN</div>' +
           '<div style="font-family:var(--fd);font-size:1.5rem;color:var(--em);margin-bottom:2px">' + planLabel + '</div>' +
           '<div style="font-family:var(--fm);font-size:.65rem;color:var(--w3)">' + (_onTrial && _trialEnd
             ? 'Free trial · first payment on ' + new Date(_trialEnd).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
-            : '<span data-price-gbp="24.99">£24.99</span>/month · Active subscription') + '</div>' +
+            : (_planPrice ? '<span data-price-gbp="' + _planPrice + '">£' + _planPrice + '</span>/month · ' : '') + 'Active subscription') + '</div>' +
         '</div>' +
         '<div style="display:flex;gap:6px">' +
           '<button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:.72rem" onclick="billPortal()">Change Plan</button>' +
@@ -11963,7 +11962,7 @@ function showToast(msg, duration) {
 
 // ── Founding-member code redemption ──────────────────────────────────────────
 // Polish #12. Users with a code skip the Stripe checkout entirely. Codes
-// grant a time-bound plan (e.g. 90 days of Creator Pro) recorded against
+// grant a time-bound plan (e.g. 90 days of Standard) recorded against
 // the user's plan_expires_at. Auto-detects ?code= in the dashboard URL.
 
 // ── Admin: Founding Codes panel ──────────────────────────────────────────────
@@ -12261,7 +12260,7 @@ function openRedeemCodeModal() {
         '<div style="font-family:var(--fm);font-size:.6rem;color:var(--em);letter-spacing:.18em">FOUNDING MEMBER ACCESS</div>' +
       '</div>' +
       '<div style="font-family:var(--fd);font-size:1.35rem;font-weight:600;color:var(--w);line-height:1.25;margin-bottom:6px">Redeem your access code</div>' +
-      '<div style="font-size:.78rem;color:var(--w3);line-height:1.6;margin-bottom:18px">Paste the code you were given — it unlocks Creator Pro for the period it was issued for. No payment required.</div>' +
+      '<div style="font-size:.78rem;color:var(--w3);line-height:1.6;margin-bottom:18px">Paste the code you were given — it unlocks Standard for the period it was issued for. No payment required.</div>' +
       '<input id="redeem-code-input" type="text" placeholder="TC-XXXX-XXXX" autocomplete="off" style="width:100%;padding:13px 14px;background:var(--s2);border:1px solid var(--bo2);border-radius:5px;color:var(--w);font-family:var(--fm);font-size:.88rem;letter-spacing:.06em;outline:none;text-transform:uppercase;margin-bottom:14px" oninput="this.value=this.value.toUpperCase()">' +
       '<div id="redeem-code-msg" style="display:none;font-family:var(--fm);font-size:.7rem;line-height:1.55;padding:10px 12px;border-radius:4px;margin-bottom:12px"></div>' +
       '<div style="display:flex;gap:8px">' +
@@ -12385,8 +12384,8 @@ function _applyFoundingMemberUI() {
       }
       // Reveal the topbar founding star
       if (foundingStar) foundingStar.style.display = 'inline-flex';
-      // Update the plan pill to read 'Creator Pro · Founding' for emphasis
-      if (topbarPlanPill) topbarPlanPill.textContent = 'Creator Pro';
+      // Update the plan pill to read 'Standard · Founding' for emphasis
+      if (topbarPlanPill) topbarPlanPill.textContent = 'Standard';
       // Sidebar profile plan strip — include rank if available
       var sbPlan = document.querySelector('.sb-prof-plan');
       if (sbPlan) sbPlan.textContent = fnStr ? ('★ Founding Member ' + fnStr) : '★ Founding Member · TruthCast';
@@ -12408,7 +12407,7 @@ function _applyFoundingMemberUI() {
       if (upgradeNudge) upgradeNudge.style.display = 'none';
       if (foundingBadge) foundingBadge.style.display = 'none';
       if (foundingStar) foundingStar.style.display = 'none';
-      if (topbarPlanPill) topbarPlanPill.textContent = 'Creator Pro';
+      if (topbarPlanPill) topbarPlanPill.textContent = 'Standard';
     } else {
       if (upgradeNudge) upgradeNudge.style.display = 'block';
       if (foundingBadge) foundingBadge.style.display = 'none';
@@ -12591,7 +12590,7 @@ function runFullScan() {
     }
     if (res && res._httpStatus === 429) {
       var detail = (typeof res.detail === 'object') ? res.detail : {};
-      _showScanError('Scan limit reached', detail.message || 'Daily scan limit reached', 'Upgrade to Creator Pro for unlimited scans, or wait 24 hours for your quota to reset.');
+      _showScanError('Scan limit reached', detail.message || 'Daily scan limit reached', 'Upgrade to Standard for unlimited scans, or wait 24 hours for your quota to reset.');
       return;
     }
     if (res && res._httpStatus === 400) {
@@ -13603,7 +13602,7 @@ function _renderUsersRows(users) {
   var _planPill = function(plan) {
     var p = plan || 'free';
     var color = p === 'creator_pro' ? 'var(--em)' : p === 'creator_silver' ? '#c8f135' : p === 'brand' ? '#ffd45a' : 'var(--w4)';
-    var label = ({ free: 'Free', creator_silver: 'Silver', creator_pro: 'Pro', brand: 'Brand' })[p] || p;
+    var label = ({ free: 'Free', creator_silver: 'Starter', creator_pro: 'Standard', brand: 'Brand' })[p] || p;
     return '<span style="font-family:var(--fm);font-size:.6rem;color:' + color + ';padding:2px 8px;border:1px solid ' + color + ';border-radius:99px">' + label + '</span>';
   };
   body.innerHTML = users.map(function(u) {
@@ -13826,7 +13825,7 @@ function _tcRenderGroundedBadges(plan) {
       b.title = "TruthCast's Live Signal Engine is active on this tab — every scan queries the real web in real time.";
     } else {
       b.textContent = 'Upgrade for live web data';
-      b.title = "Creator Pro unlocks TruthCast's Live Signal Engine on this tab.";
+      b.title = "The Standard plan unlocks TruthCast's Live Signal Engine on this tab.";
       b.onclick = function() { location.hash = '#billing'; };
     }
   }
@@ -15149,7 +15148,7 @@ function suppSendEmail(btn) {
   feedbackBtn(btn, '✓ Opening email client…');
 }
 
-// ── Creator Profile Type Selector ────────────────────────────────────────────
+// ── Standardfile Type Selector ────────────────────────────────────────────
 var _cptSelected = null;
 
 function cptInit() {
@@ -15373,6 +15372,22 @@ function idSave() {
   });
 }
 
+var _PLAN_NAMES = { free: 'Free', creator_silver: 'Starter', creator_pro: 'Standard', brand: 'Brand' };
+var _PLAN_PRICES = { creator_silver: '9', creator_pro: '19.99', brand: '49' };
+
+function _billOffer(plan, name, price, perks, trialOk, trialDays, primary) {
+  var bstyle = primary
+    ? 'width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:9px;font-size:.75rem;font-weight:700;cursor:pointer'
+    : 'width:100%;background:transparent;color:#00C896;border:1px solid rgba(0,200,150,.35);border-radius:5px;padding:8px;font-size:.72rem;font-weight:600;cursor:pointer';
+  var price$ = '<span data-price-gbp="' + price + '">£' + price + '</span>';
+  return '<div style="font-size:.72rem;font-weight:600;color:' + (primary ? '#00C896' : 'var(--w)') + ';margin-bottom:5px">' + name + ' · ' + price$ + '/mo</div>' +
+    '<div style="font-size:.72rem;color:var(--w3);line-height:1.6;margin-bottom:10px">' + perks + '</div>' +
+    (trialOk
+      ? '<button onclick="doUpgrade(\'' + plan + '\')" style="' + bstyle + '">Start ' + trialDays + '-day free trial →</button>' +
+        '<div style="font-family:var(--fm);font-size:.62rem;color:var(--w4);text-align:center;margin-top:6px">Then ' + price$ + '/mo. Cancel before the trial ends and you pay nothing.</div>'
+      : '<button onclick="doUpgrade(\'' + plan + '\')" style="' + bstyle + '">Upgrade to ' + name + ' →</button>');
+}
+
 // Free-plan nudge + billing: show "Start N-day free trial" when this account
 // hasn't had a trial or a paid plan yet.
 function _applyTrialLabels(d) {
@@ -15383,7 +15398,7 @@ function _applyTrialLabels(d) {
     btn.textContent = 'Start ' + (d.trial_days || 7) + '-day free trial →';
     if (note) note.style.display = 'block';
   } else {
-    btn.textContent = 'Upgrade · £24.99/mo →';
+    btn.textContent = 'Upgrade · £19.99/mo →';
     if (note) note.style.display = 'none';
   }
 }
@@ -16930,8 +16945,8 @@ function loadEndorsementScan(forceRefresh) {
     if (res._status === 402) {
       var dd = (res.detail && typeof res.detail === 'object') ? res.detail : {};
       if (ip5Body) ip5Body.innerHTML = '<div style="text-align:center;padding:1.5rem 1rem;font-family:var(--fm);font-size:.7rem;color:var(--w4);line-height:1.6">'
-        + (dd.message || 'This search needs Creator Pro or credits.') + '<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
-        + '<button class="btn btn-em" style="font-size:.72rem" onclick="crShow(\'settings\')">Upgrade to Pro →</button>'
+        + (dd.message || 'This search needs the Standard plan or credits.') + '<div style="margin-top:10px;display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
+        + '<button class="btn btn-em" style="font-size:.72rem" onclick="crShow(\'settings\')">Upgrade →</button>'
         + '<button class="btn" style="font-size:.72rem" onclick="crShow(\'credits\')">Buy credits</button></div></div>';
       return;
     }
@@ -17228,7 +17243,7 @@ function runScanByImage() {
     'Scan by Face uses Google Lens to find every account across the web that ' +
     'uses your profile photo — even if the impostor changed the handle or ' +
     'cropped the image.\n\n' +
-    'Costs 10 credits or requires Creator Pro. Takes 20-40 seconds. Continue?'
+    'Costs 10 credits or requires the Standard plan. Takes 20-40 seconds. Continue?'
   );
   if (!confirmed) return;
 
@@ -17262,9 +17277,9 @@ function runScanByImage() {
         '<div style="text-align:center;padding:2rem 1.5rem">'
         + '<div style="font-size:2.5rem;margin-bottom:.7rem">🔒</div>'
         + '<div style="font-family:var(--fd);font-size:1rem;color:var(--w);margin-bottom:6px">Scan by Face needs Pro or credits</div>'
-        + '<div style="font-family:var(--fm);font-size:.7rem;color:var(--w4);max-width:360px;margin:0 auto 14px;line-height:1.6">' + (d.message || 'Requires Creator Pro or 10 credits per scan.') + '</div>'
+        + '<div style="font-family:var(--fm);font-size:.7rem;color:var(--w4);max-width:360px;margin:0 auto 14px;line-height:1.6">' + (d.message || 'Requires the Standard plan or 10 credits per scan.') + '</div>'
         + '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
-        + '<button class="btn btn-em" style="font-size:.72rem" onclick="crShow(\'settings\')">Upgrade to Pro →</button>'
+        + '<button class="btn btn-em" style="font-size:.72rem" onclick="crShow(\'settings\')">Upgrade →</button>'
         + '<button class="btn" style="font-size:.72rem" onclick="crShow(\'credits\')">Buy credits (10)</button>'
         + '</div></div>';
       return;
@@ -17614,12 +17629,12 @@ function runIdentityScan() {
       if (threatsList) threatsList.innerHTML =
         '<div style="text-align:center;padding:2rem 1.5rem">'
         + '<div style="font-size:2.5rem;margin-bottom:.7rem">🔒</div>'
-        + '<div style="font-family:var(--fd);font-size:1rem;color:var(--w);margin-bottom:6px">Identity Shield needs Creator Pro or credits</div>'
+        + '<div style="font-family:var(--fd);font-size:1rem;color:var(--w);margin-bottom:6px">Identity Shield needs the Standard plan or credits</div>'
         + '<div style="font-family:var(--fm);font-size:.7rem;color:var(--w4);max-width:360px;margin:0 auto 14px;line-height:1.6">'
-        + 'Cross-platform impersonation scanning across Instagram, TikTok, X, and Facebook is paid infrastructure. Upgrade to Creator Pro for auto-weekly scans, or buy 10 credits for a one-off scan.'
+        + 'Cross-platform impersonation scanning across Instagram, TikTok, X, and Facebook is paid infrastructure. Upgrade to Standard for auto-weekly scans, or buy 10 credits for a one-off scan.'
         + '</div>'
         + '<div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap">'
-        + '<button class="btn btn-em" style="font-size:.72rem" onclick="crShow(\'settings\')">Upgrade to Pro →</button>'
+        + '<button class="btn btn-em" style="font-size:.72rem" onclick="crShow(\'settings\')">Upgrade →</button>'
         + (creditsCanPay ? '<button class="btn" style="font-size:.72rem" onclick="crShow(\'credits\')">Buy credits (10)</button>' : '')
         + '</div>'
         + '</div>';
@@ -22444,13 +22459,14 @@ function cmpDownload() { window.print(); }
 
   function getPlanLabel(plan, profileType) {
     if (plan) {
-      if (plan.indexOf('pro') > -1 || plan.indexOf('Pro') > -1) return 'Creator Pro';
+      if (plan.indexOf('silver') > -1) return 'Starter';
+      if (plan.indexOf('pro') > -1 || plan.indexOf('Pro') > -1) return 'Standard';
       if (plan.indexOf('brand') > -1 || plan.indexOf('Brand') > -1) return 'Brand Pro';
       if (plan.indexOf('enterprise') > -1) return 'Enterprise';
       if (plan.indexOf('free') > -1 || plan === 'free') return 'Free';
       return plan;
     }
-    return profileType === 'brand' ? 'Brand Pro' : 'Creator Pro';
+    return profileType === 'brand' ? 'Brand Pro' : 'Standard';
   }
 
   function populateDashboard(u) {
@@ -23882,7 +23898,7 @@ function _pp9NewsRender(articles, paywall) {
       + '    <div style="flex:1;min-width:0">'
       + '      <div style="font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;color:var(--em);font-weight:700;margin-bottom:4px">✨ PRESS MENTIONS DETECTED · PRO FEATURE</div>'
       + '      <div style="font-family:var(--fd);font-size:.92rem;color:var(--w);line-height:1.35;margin-bottom:6px"><strong>' + paywall.total + ' real press mention' + (paywall.total === 1 ? '' : 's') + '</strong> found in Google News</div>'
-      + '      <div style="font-size:.72rem;color:var(--w3);line-height:1.55;margin-bottom:10px">From ' + outlets + (moreN > 0 ? ', and <strong style="color:var(--w2)">' + moreN + ' more outlet' + (moreN === 1 ? '' : 's') + '</strong>' : '') + '. Upgrade to Creator Pro to read every article, get direct source links, and get alerts when new mentions land.</div>'
+      + '      <div style="font-size:.72rem;color:var(--w3);line-height:1.55;margin-bottom:10px">From ' + outlets + (moreN > 0 ? ', and <strong style="color:var(--w2)">' + moreN + ' more outlet' + (moreN === 1 ? '' : 's') + '</strong>' : '') + '. Upgrade to Standard to read every article, get direct source links, and get alerts when new mentions land.</div>'
       + '      <button class="btn btn-em" style="font-size:.68rem;padding:6px 13px" onclick="crShow(\'settings\')">Unlock press mentions →</button>'
       + '    </div>'
       + '  </div>'
