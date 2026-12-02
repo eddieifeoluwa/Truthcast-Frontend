@@ -984,7 +984,8 @@ body::before{content:"";position:fixed;inset:0;background-image:linear-gradient(
       <div id="cr-upgrade-nudge" style="display:none;margin:0 10px 10px;background:rgba(0,200,150,.08);border:1px solid rgba(0,200,150,.22);border-radius:8px;padding:12px">
         <div style="font-size:.72rem;font-weight:600;color:#00C896;margin-bottom:4px">Unlock Creator Pro</div>
         <div style="font-family:'SF Mono','Fira Code',monospace;font-size:.62rem;color:rgba(255,255,255,.5);line-height:1.5;margin-bottom:10px">Unlimited scans · verified badge · weekly briefs · brand monitor</div>
-        <button onclick="doUpgrade('creator_pro')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:8px;font-size:.7rem;font-weight:600;cursor:pointer;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Upgrade · £24.99/mo →</button>
+        <button onclick="doUpgrade('creator_pro')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:8px;font-size:.7rem;font-weight:600;cursor:pointer;transition:opacity .15s" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'" id="cr-upgrade-btn">Upgrade · £24.99/mo →</button>
+        <div id="cr-upgrade-trial-note" style="display:none;font-family:'SF Mono','Fira Code',monospace;font-size:.58rem;color:rgba(255,255,255,.45);text-align:center;margin-top:5px">Then £24.99/mo · cancel anytime before</div>
         <button onclick="openRedeemCodeModal()" style="width:100%;margin-top:6px;background:transparent;color:#00C896;border:1px solid rgba(0,200,150,.3);border-radius:5px;padding:7px;font-size:.66rem;font-weight:500;cursor:pointer;letter-spacing:.04em">Have a founding code?</button>
       </div>
       <!-- Founding-member badge — shown when user has redeemed a code -->
@@ -11879,6 +11880,11 @@ function loadBillingData() {
     if (!res.success) return;
     var plan = (res.data || {}).plan || 'free';
     var isFree = plan === 'free';
+    var _trialOk = !!(res.data || {}).trial_available;
+    var _trialDays = (res.data || {}).trial_days || 7;
+    var _onTrial = !!(res.data || {}).on_trial;
+    var _trialEnd = (res.data || {}).trial_ends_at;
+    _applyTrialLabels(res.data || {});
 
     if (isFree) {
       planBody.innerHTML =
@@ -11890,7 +11896,10 @@ function loadBillingData() {
         '<div style="background:rgba(0,200,150,.07);border:1px solid rgba(0,200,150,.2);border-radius:4px;padding:12px;margin-bottom:.9rem">' +
           '<div style="font-size:.72rem;font-weight:600;color:#00C896;margin-bottom:5px">Unlock Creator Pro</div>' +
           '<div style="font-size:.72rem;color:var(--w3);line-height:1.6;margin-bottom:10px">Unlimited scans · Verified badge · Weekly briefs · Identity Shield · Full Reputation DNA</div>' +
-          '<button onclick="doUpgrade(\'creator_pro\')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:9px;font-size:.75rem;font-weight:700;cursor:pointer">Upgrade to Creator Pro — <span data-price-gbp="24.99">£24.99</span>/mo →</button>' +
+          (_trialOk
+            ? '<button onclick="doUpgrade(\'creator_pro\')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:9px;font-size:.75rem;font-weight:700;cursor:pointer">Start ' + _trialDays + '-day free trial →</button>' +
+              '<div style="font-family:var(--fm);font-size:.62rem;color:var(--w4);text-align:center;margin-top:6px">Then <span data-price-gbp="24.99">£24.99</span>/mo. Cancel before the trial ends and you pay nothing.</div>'
+            : '<button onclick="doUpgrade(\'creator_pro\')" style="width:100%;background:#00C896;color:#000;border:none;border-radius:5px;padding:9px;font-size:.75rem;font-weight:700;cursor:pointer">Upgrade to Creator Pro — <span data-price-gbp="24.99">£24.99</span>/mo →</button>') +
         '</div>';
     } else {
       var planLabel = plan === 'creator_pro' ? 'Creator Pro' : plan.replace(/_/g,' ').replace(/\b\w/g,function(c){return c.toUpperCase();});
@@ -11898,10 +11907,12 @@ function loadBillingData() {
         '<div style="background:var(--em3);border:1px solid rgba(200,241,53,.2);border-radius:4px;padding:14px;text-align:center;margin-bottom:.9rem">' +
           '<div style="font-family:var(--fm);font-size:.6rem;letter-spacing:.1em;color:var(--em);margin-bottom:4px">ACTIVE PLAN</div>' +
           '<div style="font-family:var(--fd);font-size:1.5rem;color:var(--em);margin-bottom:2px">' + planLabel + '</div>' +
-          '<div style="font-family:var(--fm);font-size:.65rem;color:var(--w3)"><span data-price-gbp="24.99">£24.99</span>/month · Active subscription</div>' +
+          '<div style="font-family:var(--fm);font-size:.65rem;color:var(--w3)">' + (_onTrial && _trialEnd
+            ? 'Free trial · first payment on ' + new Date(_trialEnd).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' })
+            : '<span data-price-gbp="24.99">£24.99</span>/month · Active subscription') + '</div>' +
         '</div>' +
         '<div style="display:flex;gap:6px">' +
-          '<button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:.72rem" onclick="window.open(\'mailto:support@truthcast.io?subject=Change+Plan+Request\',\'_blank\')">Change Plan</button>' +
+          '<button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:.72rem" onclick="billPortal()">Change Plan</button>' +
           '<button class="btn btn-ghost" style="flex:1;justify-content:center;font-size:.72rem;color:var(--amber);border-color:rgba(245,166,35,.25)" onclick="billCancel()">Cancel</button>' +
         '</div>';
     }
@@ -15362,13 +15373,41 @@ function idSave() {
   });
 }
 
-function billCancel() {
-  if (!confirm('Cancel subscription? You will keep access until the end of the current billing period.')) return;
+// Free-plan nudge + billing: show "Start N-day free trial" when this account
+// hasn't had a trial or a paid plan yet.
+function _applyTrialLabels(d) {
+  var btn = document.getElementById('cr-upgrade-btn');
+  var note = document.getElementById('cr-upgrade-trial-note');
+  if (!btn) return;
+  if (d && d.trial_available) {
+    btn.textContent = 'Start ' + (d.trial_days || 7) + '-day free trial →';
+    if (note) note.style.display = 'block';
+  } else {
+    btn.textContent = 'Upgrade · £24.99/mo →';
+    if (note) note.style.display = 'none';
+  }
+}
+
+// Stripe billing page: cancel, change card, invoices. Falls back to email
+// for subscriptions started before we saved the Stripe customer.
+async function billPortal(fallbackSubject) {
+  var tok = localStorage.getItem('tc_token');
+  if (!tok) { window.location.href = 'login.html'; return; }
+  showToast('Opening billing…');
+  try {
+    var r = await fetch(API + '/api/v1/payments/portal', { method: 'POST', headers: { 'Authorization': 'Bearer ' + tok } });
+    var j = await r.json();
+    if (r.ok && j.data && j.data.url) { window.location.href = j.data.url; return; }
+  } catch (e) {}
   var user = null;
   try { user = JSON.parse(localStorage.getItem('tc_user') || 'null'); } catch(e) {}
-  var email = (user && user.email) || '';
-  var body = encodeURIComponent('Please cancel my TruthCast subscription.\n\nAccount email: ' + email);
-  window.open('mailto:support@truthcast.io?subject=Cancel+Subscription+Request&body=' + body, '_blank');
+  var body = encodeURIComponent('Account email: ' + ((user && user.email) || ''));
+  window.open('mailto:support@truthcast.io?subject=' + encodeURIComponent(fallbackSubject || 'Billing request') + '&body=' + body, '_blank');
+}
+
+function billCancel() {
+  if (!confirm('Cancel subscription? You keep access until the end of the current period (or the trial), and you will not be charged again.')) return;
+  billPortal('Cancel subscription request');
 }
 
 function billDelete() {
@@ -22601,6 +22640,12 @@ function cmpDownload() { window.print(); }
     // Show upgrade nudge for free users
     var nudge = document.getElementById('cr-upgrade-nudge');
     if (nudge) nudge.style.display = (plan === 'free' || !plan) ? 'block' : 'none';
+    if (nudge && (plan === 'free' || !plan)) {
+      try {
+        fetch(API + '/api/v1/payments/my-plan', { headers: { 'Authorization': 'Bearer ' + localStorage.getItem('tc_token') } })
+          .then(function(r) { return r.json(); }).then(function(j) { if (j && j.data) _applyTrialLabels(j.data); }).catch(function() {});
+      } catch (_) {}
+    }
 
     console.log('TruthCast: User data wired ✓', name, planLabel, profileType);
 
