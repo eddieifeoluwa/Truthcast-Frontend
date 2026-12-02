@@ -7,7 +7,7 @@
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
 <title>Get started — TruthCast</title>
-<meta name="description" content="TruthCast adapts to where you are in your journey. Pick a card and we'll tune the whole platform around you.">
+<meta name="description" content="Tell TruthCast who you are (creator, founder or leader, brand, or organisation) and we'll open the dashboard built for you.">
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
 <link rel="icon" href="/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -134,6 +134,44 @@
   .ai-btn.secondary:hover { color: var(--w); border-color: var(--w3); }
 
   /* Continue */
+  /* Four main cards */
+  .pick-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  @media (max-width: 640px) { .pick-grid { grid-template-columns: 1fr; } }
+  .pick { text-align: left; background: rgba(255,255,255,.02); border: 1px solid var(--bo); border-radius: 12px; padding: 20px 20px 18px; cursor: pointer; color: inherit; font-family: inherit; display: flex; gap: 16px; align-items: flex-start; transition: all .18s cubic-bezier(.2,.7,.2,1); width: 100%; }
+  .pick:hover { transform: translateY(-2px); border-color: var(--bo2); background: rgba(255,255,255,.04); }
+  .pick.selected { background: rgba(200,241,53,.06); border-color: var(--em); box-shadow: 0 0 0 3px rgba(200,241,53,.1); }
+  .pick-icon { font-size: 1.9rem; line-height: 1; flex-shrink: 0; margin-top: 2px; }
+  .pick-title { font-family: var(--fh); font-size: 1.15rem; font-weight: 600; color: var(--w); margin-bottom: 4px; }
+  .pick-who { font-family: var(--fm); font-size: .66rem; color: var(--w3); line-height: 1.55; margin-bottom: 10px; }
+  .pick-dash { display: inline-block; font-family: var(--fm); font-size: .6rem; color: var(--w4); border: 1px solid var(--bo); border-radius: 99px; padding: 3px 9px; }
+  .pick.selected .pick-dash { color: var(--em); border-color: rgba(200,241,53,.35); }
+
+  /* Organisation follow-up */
+  .follow { display: none; margin-top: 12px; padding: 18px 20px; border: 1px solid rgba(200,241,53,.25); border-radius: 12px; background: var(--em3); animation: fadeIn .25s ease; }
+  .follow.show { display: block; }
+  .follow-q { font-family: var(--fh); font-size: .95rem; color: var(--w); margin-bottom: 12px; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip { background: var(--s2); border: 1px solid var(--bo2); color: var(--w2); border-radius: 99px; padding: 9px 14px; font-family: var(--fm); font-size: .7rem; cursor: pointer; transition: all .15s; }
+  .chip:hover { border-color: var(--w3); color: var(--w); }
+  .chip.selected { background: var(--em); color: #0a0a0a; border-color: var(--em); font-weight: 600; }
+
+  /* Type who you are */
+  .or { display: flex; align-items: center; gap: 12px; margin: 28px 0 16px; font-family: var(--fm); font-size: .64rem; color: var(--w4); letter-spacing: .1em; text-transform: uppercase; }
+  .or::before, .or::after { content: ""; flex: 1; height: 1px; background: var(--bo); }
+  .examples { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .ex { font-family: var(--fm); font-size: .6rem; color: var(--w3); background: none; border: 1px dashed var(--bo2); border-radius: 99px; padding: 4px 10px; cursor: pointer; }
+  .ex:hover { color: var(--w); border-color: var(--w3); }
+  .match { display: none; margin-top: 14px; padding: 16px 18px; border: 1px solid rgba(168,125,255,.35); border-radius: 10px; background: rgba(168,125,255,.06); animation: fadeIn .25s ease; }
+  .match.show { display: block; }
+  .match-head { font-family: var(--fm); font-size: .58rem; letter-spacing: .1em; color: var(--builder); font-weight: 700; text-transform: uppercase; margin-bottom: 6px; }
+  .match-dash { font-size: 1.15rem; color: var(--w); margin-bottom: 6px; }
+  .match-dash b { color: var(--em); font-weight: 500; }
+  .match-why { font-family: var(--fm); font-size: .68rem; color: var(--w3); line-height: 1.6; margin-bottom: 12px; }
+  .btn-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .b1 { padding: 9px 15px; border-radius: 6px; font-family: var(--fm); font-size: .68rem; font-weight: 600; cursor: pointer; border: none; background: var(--em); color: #0a0a0a; }
+  .b2 { padding: 9px 15px; border-radius: 6px; font-family: var(--fm); font-size: .68rem; cursor: pointer; background: transparent; color: var(--w3); border: 1px solid var(--bo2); }
+
+  .ff-input.one-line { min-height: 0; resize: none; }
   .continue-row { margin-top: 36px; text-align: center; position: sticky; bottom: 20px; z-index: 5; }
   .continue-btn {
     padding: 14px 34px; background: var(--em); color: #0a0a0a;
@@ -247,7 +285,7 @@
 
   <div class="steps">
     <div class="step-dot active" id="step-1">
-      <span class="step-num">1</span><span>Pick your pillar</span>
+      <span class="step-num">1</span><span>Who you are</span>
     </div>
     <div class="step-sep"></div>
     <div class="step-dot" id="step-2">
@@ -262,93 +300,70 @@
 
     <div class="hero">
       <div class="hero-eyebrow">Welcome to TruthCast</div>
-      <h1 class="hero-title">Which best <em>describes you?</em></h1>
-      <p class="hero-sub">TruthCast adapts to where you are in your journey. Pick a card — we'll tune the whole platform around you.</p>
+      <h1 class="hero-title">Who are <em>you?</em></h1>
+      <p class="hero-sub">Pick the one that fits best, or type it in your own words. We'll open the dashboard built for you.</p>
     </div>
 
-    <div class="group starter">
-      <div class="group-head">
-        <div class="group-title">🌱 Starters</div>
-        <div class="group-sub">Build your foundation · Digital First Impression + guided roadmap</div>
-      </div>
-      <div class="card-grid">
-        <button class="card" data-stage="starter" data-type="student" onclick="pick(this)"><span class="card-icon">🎓</span><span class="card-label">Student / Recent Grad</span><span class="card-hint">Building your first professional footprint</span></button>
-        <button class="card" data-stage="starter" data-type="career_switcher" onclick="pick(this)"><span class="card-icon">🔄</span><span class="card-label">Career Switcher</span><span class="card-hint">Pivoting into something new</span></button>
-        <button class="card" data-stage="starter" data-type="job_seeker" onclick="pick(this)"><span class="card-icon">💼</span><span class="card-label">Job Seeker</span><span class="card-hint">See yourself the way recruiters do</span></button>
-        <button class="card" data-stage="starter" data-type="immigrant" onclick="pick(this)"><span class="card-icon">🌍</span><span class="card-label">New Immigrant</span><span class="card-hint">Rebuilding presence in a new country</span></button>
-        <button class="card" data-stage="starter" data-type="pre_entrepreneur" onclick="pick(this)"><span class="card-icon">🚀</span><span class="card-label">Pre-launch Entrepreneur</span><span class="card-hint">Preparing to launch your first thing</span></button>
-      </div>
+    <div class="pick-grid">
+      <button class="pick" data-key="creator" onclick="pickMain(this)">
+        <span class="pick-icon">🎥</span>
+        <span><div class="pick-title">Creator</div>
+          <div class="pick-who">YouTubers, podcasters, influencers, musicians, writers, comedians</div>
+          <span class="pick-dash">Opens: Creator & personal dashboard</span></span>
+      </button>
+      <button class="pick" data-key="leader" onclick="pickMain(this)">
+        <span class="pick-icon">🧭</span>
+        <span><div class="pick-title">Founder / Leader</div>
+          <div class="pick-who">Founders, CEOs, pastors, politicians, public figures, professionals: protecting <i>you</i>, the person</div>
+          <span class="pick-dash">Opens: Creator & personal dashboard</span></span>
+      </button>
+      <button class="pick" data-key="brand" onclick="pickMain(this)">
+        <span class="pick-icon">🏢</span>
+        <span><div class="pick-title">Brand</div>
+          <div class="pick-who">Companies, products, startups, online shops</div>
+          <span class="pick-dash">Opens: Brand dashboard</span></span>
+      </button>
+      <button class="pick" data-key="org" onclick="pickMain(this)">
+        <span class="pick-icon">🏛️</span>
+        <span><div class="pick-title">Organisation</div>
+          <div class="pick-who">Government, PR & marketing agencies, NGOs, schools, hospitals, churches</div>
+          <span class="pick-dash" id="org-dash">Opens: one more question</span></span>
+      </button>
     </div>
 
-    <div class="group builder">
-      <div class="group-head">
-        <div class="group-title">🚀 Builders</div>
-        <div class="group-sub">Grow your presence · Perception feedback + opportunity discovery</div>
-      </div>
-      <div class="card-grid">
-        <button class="card" data-stage="builder" data-type="creator" onclick="pick(this)"><span class="card-icon">📱</span><span class="card-label">Small Creator</span><span class="card-hint">Under 5k followers, still building</span></button>
-        <button class="card" data-stage="builder" data-type="freelancer" onclick="pick(this)"><span class="card-icon">💻</span><span class="card-label">Freelancer / Consultant</span><span class="card-hint">Building your client base</span></button>
-        <button class="card" data-stage="builder" data-type="small_business" onclick="pick(this)"><span class="card-icon">🏪</span><span class="card-label">Small Business</span><span class="card-hint">Owner-operator growing steadily</span></button>
-        <button class="card" data-stage="builder" data-type="professional" onclick="pick(this)"><span class="card-icon">🎯</span><span class="card-label">Professional</span><span class="card-hint">Building authority in your field</span></button>
-        <button class="card" data-stage="builder" data-type="entrepreneur" onclick="pick(this)"><span class="card-icon">💼</span><span class="card-label">Early-stage Founder</span><span class="card-hint">Post-launch, pre-scale</span></button>
-      </div>
-    </div>
-
-    <div class="group established">
-      <div class="group-head">
-        <div class="group-title">👑 Established</div>
-        <div class="group-sub">Protect and scale · Full Perception + Identity Shield + Growth intelligence</div>
-      </div>
-      <div class="card-grid">
-        <button class="card" data-stage="established" data-type="youtuber" onclick="pick(this)"><span class="card-icon">🎥</span><span class="card-label">YouTuber</span><span class="card-hint">Channel-first creator</span></button>
-        <button class="card" data-stage="established" data-type="podcaster" onclick="pick(this)"><span class="card-icon">🎙️</span><span class="card-label">Podcaster</span><span class="card-hint">Audio-first creator</span></button>
-        <button class="card" data-stage="established" data-type="influencer" onclick="pick(this)"><span class="card-icon">📸</span><span class="card-label">Influencer</span><span class="card-hint">Established social presence</span></button>
-        <button class="card" data-stage="established" data-type="religious_leader" onclick="pick(this)"><span class="card-icon">⛪</span><span class="card-label">Religious Leader</span><span class="card-hint">Faith community voice</span></button>
-        <button class="card" data-stage="established" data-type="journalist" onclick="pick(this)"><span class="card-icon">📰</span><span class="card-label">Journalist</span><span class="card-hint">Byline + broadcast credibility</span></button>
-        <button class="card" data-stage="established" data-type="public_figure" onclick="pick(this)"><span class="card-icon">🎤</span><span class="card-label">Public Figure</span><span class="card-hint">Recognised in your industry</span></button>
-        <button class="card" data-stage="established" data-type="brand" onclick="pick(this)"><span class="card-icon">🏢</span><span class="card-label">Brand / Company</span><span class="card-hint">Corporate identity to protect</span></button>
-        <button class="card" data-stage="established" data-type="educator" onclick="pick(this)"><span class="card-icon">🎓</span><span class="card-label">Educator</span><span class="card-hint">Teacher, coach, or professor</span></button>
-        <button class="card" data-stage="established" data-type="actor" onclick="pick(this)"><span class="card-icon">🎬</span><span class="card-label">Actor / Athlete</span><span class="card-hint">Performing career</span></button>
+    <div class="follow" id="org-follow">
+      <div class="follow-q">What kind of organisation?</div>
+      <div class="chips">
+        <button class="chip" data-org="government" onclick="pickOrg(this)">🏛️ Government or public body</button>
+        <button class="chip" data-org="agency" onclick="pickOrg(this)">📡 PR or marketing agency</button>
+        <button class="chip" data-org="organisation" onclick="pickOrg(this)">🤝 NGO, school, hospital, church or other</button>
       </div>
     </div>
 
-    <div class="group" style="border-color:rgba(200,241,53,.18);background:linear-gradient(135deg,rgba(200,241,53,.03),transparent)">
-      <div class="group-head">
-        <div class="group-title">🏛️ Institutions &amp; Agencies</div>
-        <div class="group-sub">State accountability · Ministry monitoring + Citizen intelligence + Narrative control</div>
-      </div>
-      <div class="card-grid">
-        <button class="card" data-stage="established" data-type="government" onclick="pick(this)"><span class="card-icon">🏛️</span><span class="card-label">Government / State Agency</span><span class="card-hint">Ministry monitoring + citizen voice</span></button>
-        <button class="card" data-stage="established" data-type="agency" onclick="pick(this)"><span class="card-icon">📡</span><span class="card-label">PR / Marketing Agency</span><span class="card-hint">Client trust intelligence at scale</span></button>
-        <button class="card" data-stage="established" data-type="ngo" onclick="pick(this)"><span class="card-icon">🤝</span><span class="card-label">NGO / Nonprofit</span><span class="card-hint">Accountability + donor trust</span></button>
-      </div>
-    </div>
+    <div class="or">or</div>
 
-    <!-- ═══════════════════════════════════════════════════════
-         FREEFORM — for anyone whose profession isn't in the cards
-         (digital creators, emerging pros, hybrids). AI infers stage.
-         ═══════════════════════════════════════════════════════ -->
     <div class="freeform">
-      <div class="freeform-lead">Or <em>describe yourself</em> — who you are, or what you're trying to become.</div>
-      <div class="freeform-sub">Don't see your profession in the cards above? Type it here — our AI will place you in the right pillar. More specific = sharper personalisation.</div>
+      <div class="freeform-lead">Not listed? <em>Type who you are</em> or where you belong.</div>
+      <div class="freeform-sub">A few words is enough. We'll match you to the closest dashboard, and you can still change it.</div>
       <div class="ff-row">
-        <textarea class="ff-input" id="ff-input" placeholder="e.g. &quot;Digital creator building on TikTok + LinkedIn — 2 years in, monetising via brand deals&quot;   ·   &quot;Nigerian nurse relocating to UK for NHS work&quot;   ·   &quot;Aspiring food critic writing on Substack part-time&quot;" oninput="_ffInputChanged()"></textarea>
-        <button class="ff-btn" id="ff-suggest-btn" disabled onclick="_ffSuggest()">✨ Suggest my stage</button>
+        <input class="ff-input one-line" id="ff" maxlength="300" placeholder="e.g. nurse moving to the UK · church in Abuja · fintech CEO" oninput="ffChanged()" onkeydown="if(event.key==='Enter')ffMatch()">
+        <button class="ff-btn" id="ff-btn" disabled onclick="ffMatch()">Find my dashboard →</button>
       </div>
-      <div class="ai-response" id="ai-response">
-        <div class="ai-head">✦ TruthCast Intelligence</div>
-        <div class="ai-verdict" id="ai-verdict"></div>
-        <div class="ai-reasoning" id="ai-reasoning"></div>
-        <div class="ai-actions">
-          <button class="ai-btn primary" onclick="_ffAccept()">✓ That's right, continue</button>
-          <button class="ai-btn secondary" onclick="_ffChange()">✎ Change my stage</button>
+      <div class="examples" id="examples"></div>
+      <div class="match" id="match">
+        <div class="match-head">✦ Closest match</div>
+        <div class="match-dash" id="match-dash"></div>
+        <div class="match-why" id="match-why"></div>
+        <div class="btn-row">
+          <button class="b1" onclick="acceptMatch()">✓ Yes, continue</button>
+          <button class="b2" onclick="rejectMatch()">Not quite, I'll pick above</button>
         </div>
       </div>
     </div>
 
     <div class="continue-row">
       <button class="continue-btn" id="continue-btn" disabled onclick="goToStep2()">Continue →</button>
-      <div class="continue-hint" id="continue-hint">Pick a card above — or describe yourself below</div>
+      <div class="continue-hint" id="continue-hint">Pick one above, or type who you are</div>
     </div>
   </section>
 
@@ -463,7 +478,7 @@
 
 <script>
   var API = 'https://truthcast-production.up.railway.app/api/v1';
-  var picked = { stage: null, type: null, label: null, icon: null, self_description: '', ai_inferred: false };
+  var picked = { stage: null, type: null, label: null, icon: null, dashboard: null, org: false, self_description: '', ai_inferred: false };
 
   var STAGE_META = {
     starter:    { icon: '🌱', label: 'Starters',    color: '#4ecdc4' },
@@ -471,86 +486,127 @@
     established:{ icon: '👑', label: 'Established', color: '#ffd45a' },
   };
 
-  function pick(btn) {
-    document.querySelectorAll('.card').forEach(function(c) { c.classList.remove('selected'); });
-    btn.classList.add('selected');
-    picked.stage = btn.dataset.stage;
-    picked.type  = btn.dataset.type;
-    picked.label = btn.querySelector('.card-label').textContent.trim();
-    picked.icon  = btn.querySelector('.card-icon').textContent.trim();
-    picked.ai_inferred = false;
-    var cbtn = document.getElementById('continue-btn');
-    cbtn.disabled = false;
-    document.getElementById('continue-hint').textContent = 'Selected: ' + picked.label;
-    // Dismiss any AI verdict card (user overrode)
-    var ai = document.getElementById('ai-response');
-    if (ai) ai.classList.remove('show');
+  // ── WHO ARE YOU: four choices + "type who you are" ─────────────
+  // type = creator_type saved at registration (dashboard.html routes on it:
+  // brand / agency / government shells, everyone else the people view).
+  // Organisations (NGO, school, church…) register as 'brand' so they get the
+  // brand dashboard's protection; picked.org keeps the wording right.
+  var DASH = {
+    starter:    'Starter dashboard',
+    creator:    'Creator & personal dashboard',
+    brand:      'Brand dashboard',
+    org:        'Brand & organisation dashboard',
+    agency:     'Agency dashboard',
+    government: 'Government dashboard',
+  };
+  var MAIN = {
+    creator: { icon: '🎥', label: 'Creator',          type: 'creator', dash: 'creator' },
+    leader:  { icon: '🧭', label: 'Founder / Leader', type: 'founder', dash: 'creator' },
+    brand:   { icon: '🏢', label: 'Brand',            type: 'brand',   dash: 'brand' },
+  };
+  var ORG = {
+    government:   { icon: '🏛️', label: 'Government or public body', type: 'government', dash: 'government' },
+    agency:       { icon: '📡', label: 'PR or marketing agency',     type: 'agency',     dash: 'agency' },
+    organisation: { icon: '🤝', label: 'Organisation',               type: 'brand',      dash: 'org', org: true },
+  };
+
+  function _clearSel() {
+    document.querySelectorAll('.pick,.chip').forEach(function(b) { b.classList.remove('selected'); });
+  }
+  function _choose(c, hint) {
+    picked.stage = c ? (c.stage || 'established') : null;
+    picked.type  = c ? c.type : null;
+    picked.label = c ? c.label : null;
+    picked.icon  = c ? c.icon : null;
+    picked.dashboard = c ? c.dash : null;
+    picked.org   = !!(c && c.org);
+    picked.ai_inferred = !!(c && c.typed);
+    if (!(c && c.typed)) picked.self_description = '';
+    document.getElementById('continue-btn').disabled = !c;
+    document.getElementById('continue-hint').textContent = c ? hint : 'Pick one above, or type who you are';
+  }
+  function pickMain(btn) {
+    _clearSel(); btn.classList.add('selected');
+    document.getElementById('match').classList.remove('show');
+    var k = btn.dataset.key;
+    if (k === 'org') {
+      document.getElementById('org-follow').classList.add('show');
+      _choose(null);
+      document.getElementById('continue-hint').textContent = 'Now pick what kind of organisation';
+      return;
+    }
+    document.getElementById('org-follow').classList.remove('show');
+    var m = MAIN[k];
+    _choose(m, m.label + ' → ' + DASH[m.dash]);
+  }
+  function pickOrg(chip) {
+    document.querySelectorAll('.chip').forEach(function(b) { b.classList.remove('selected'); });
+    chip.classList.add('selected');
+    var o = ORG[chip.dataset.org];
+    document.getElementById('org-dash').textContent = 'Opens: ' + DASH[o.dash];
+    _choose(o, o.label + ' → ' + DASH[o.dash]);
   }
 
-  // ── FREEFORM DESCRIBE-YOURSELF ─────────────────────────
-  function _ffInputChanged() {
-    var text = (document.getElementById('ff-input').value || '').trim();
-    var btn = document.getElementById('ff-suggest-btn');
-    btn.disabled = text.length < 6;
-    btn.textContent = picked.ai_inferred ? '✨ Refine my stage' : '✨ Suggest my stage';
+  // Server answer → our choice shape
+  var _TYPED_LABEL = { founder: 'Founder / Leader', religious_leader: 'Faith leader', government: 'Government or public body',
+                       agency: 'PR or marketing agency', organisation: 'Organisation', brand: 'Brand' };
+  function _fromServer(d, text) {
+    var type = d.creator_type || 'creator', org = false;
+    var dash = d.dashboard || (type === 'government' ? 'government' : type === 'agency' ? 'agency'
+             : (type === 'brand' || type === 'organisation' || type === 'small_business') ? 'brand'
+             : d.stage === 'starter' ? 'starter' : 'creator');
+    if (type === 'organisation') { dash = 'org'; org = true; }
+    // dashboard.html picks the brand view from creator_type, so anything
+    // matched to a brand dashboard registers as 'brand'
+    if (dash === 'brand' || dash === 'org') type = 'brand';
+    return { icon: '✨', label: _TYPED_LABEL[d.creator_type] || _prettyType(d.creator_type || 'creator'), type: type,
+             stage: d.stage || 'established', dash: dash, org: org, typed: true, text: text,
+             why: d.reasoning || '', unsure: (d.confidence || 0) < 0.55 };
   }
+  var EX = ['I make cooking videos on TikTok', 'Fintech CEO', 'Church in Abuja', 'Lagos State Ministry of Health',
+            'PR agency with 12 clients', 'Nurse moving to the UK', 'Fashion brand selling online'];
+  function _renderExamples() {
+    var el = document.getElementById('examples'); if (!el) return;
+    el.innerHTML = EX.map(function(e) { return '<button type="button" class="ex" onclick="tryEx(this)">' + e + '</button>'; }).join('');
+  }
+  function tryEx(b) { document.getElementById('ff').value = b.textContent; ffChanged(); ffMatch(); }
+  function ffChanged() { document.getElementById('ff-btn').disabled = document.getElementById('ff').value.trim().length < 3; }
 
-  async function _ffSuggest() {
-    var text = (document.getElementById('ff-input').value || '').trim();
-    if (text.length < 6) return;
-    var btn = document.getElementById('ff-suggest-btn');
-    btn.disabled = true; btn.textContent = 'Thinking…';
+  var _pending = null;
+  async function ffMatch() {
+    var text = (document.getElementById('ff').value || '').trim();
+    if (text.length < 3) return;
+    var btn = document.getElementById('ff-btn');
+    btn.disabled = true; btn.textContent = 'Matching…';
     try {
       var res = await fetch(API + '/starter/infer-stage', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ text: text }),
+        method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ text: text }),
       });
-      var body = await res.json();
-      btn.disabled = false; btn.textContent = '✨ Refine my stage';
-      if (!res.ok || !body.success) {
-        alert((body && body.detail) || 'Could not infer stage. Try a longer description or pick a card.');
-        return;
-      }
-      var d = body.data || {};
-      var stage = d.stage || 'established';
-      var creatorType = d.creator_type || 'creator';
-      var reasoning = d.reasoning || 'Based on your description.';
-      var sm = STAGE_META[stage] || STAGE_META.established;
-      // Render verdict
-      var verdict = 'Sounds like you\'re a <span class="stage-tag ' + stage + '">' + sm.icon + ' ' + sm.label.toUpperCase().replace(/S$/, '') + '</span> — ' + _prettyType(creatorType);
-      document.getElementById('ai-verdict').innerHTML = verdict;
-      document.getElementById('ai-reasoning').textContent = reasoning;
-      document.getElementById('ai-response').classList.add('show');
-      // Stash the AI's picks — user still has to confirm via "That's right"
-      picked._ai = { stage: stage, type: creatorType, label: _prettyType(creatorType), icon: sm.icon };
-      picked.self_description = text;
+      var body = await res.json().catch(function() { return {}; });
+      if (!res.ok || !body.success) throw new Error((body && body.detail) || 'match failed');
+      _pending = _fromServer(body.data || {}, text);
+      document.getElementById('match-dash').innerHTML = (_pending.unsure ? 'Best guess: ' : '') + '<b>' + DASH[_pending.dash] + '</b>';
+      document.getElementById('match-why').textContent = _pending.why;
+      document.getElementById('match').classList.add('show');
     } catch (e) {
-      btn.disabled = false; btn.textContent = '✨ Suggest my stage';
-      alert('Connection error. Try again.');
+      var msg = String(e && e.message || '');
+      alert(/limit/i.test(msg) ? msg : "Couldn't match that right now. Please pick one of the options above.");
+    } finally {
+      btn.disabled = false; btn.textContent = 'Find my dashboard →';
     }
   }
-
-  function _ffAccept() {
-    if (!picked._ai) return;
-    picked.stage       = picked._ai.stage;
-    picked.type        = picked._ai.type;
-    picked.label       = picked._ai.label;
-    picked.icon        = picked._ai.icon;
-    picked.ai_inferred = true;
-    // Clear any card selection UI
-    document.querySelectorAll('.card').forEach(function(c) { c.classList.remove('selected'); });
-    document.getElementById('continue-btn').disabled = false;
-    document.getElementById('continue-hint').textContent = '✨ AI stage: ' + picked.label + ' — continue when ready';
-    // Move directly to Step 2 since the user just committed
+  function acceptMatch() {
+    if (!_pending) return;
+    _clearSel(); document.getElementById('org-follow').classList.remove('show');
+    _choose(_pending, '“' + _pending.text + '” → ' + DASH[_pending.dash]);
+    picked.self_description = _pending.text;
     goToStep2();
   }
-
-  function _ffChange() {
-    document.getElementById('ai-response').classList.remove('show');
-    picked._ai = null;
-    document.getElementById('ff-input').focus();
+  function rejectMatch() {
+    document.getElementById('match').classList.remove('show'); _pending = null;
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
+  _renderExamples();
 
   function _prettyType(t) {
     if (!t) return '';
@@ -560,20 +616,20 @@
   var BRAND_PLATFORMS = ['LinkedIn','Instagram','Facebook','X / Twitter','TikTok','YouTube','Website','Other'];
 
   function goToStep2() {
-    if (!picked.stage) return;
+    if (!picked.type) return;
     document.getElementById('picked-icon').textContent = picked.icon;
-    document.getElementById('picked-label').textContent = picked.label + (picked.ai_inferred ? ' ✨' : '');
-    var sm = STAGE_META[picked.stage];
+    document.getElementById('picked-label').textContent = picked.label + (picked.ai_inferred ? ' (from what you typed)' : '');
     var stageEl = document.getElementById('picked-stage-label');
-    stageEl.textContent = sm.icon + ' ' + sm.label + (picked.ai_inferred ? ' · AI-inferred' : '');
-    stageEl.style.color = sm.color;
+    stageEl.textContent = 'Opens: ' + DASH[picked.dashboard];
+    stageEl.style.color = 'var(--em)';
 
     var isBrand  = picked.type === 'brand';
+    var isOrg    = isBrand && picked.org;
     var isGov    = picked.type === 'government';
-    var isAgency = picked.type === 'agency' || picked.type === 'ngo';
+    var isAgency = picked.type === 'agency';
     // Update labels per account type
-    var nameLbl = isGov ? 'Government / institution name' : isBrand ? 'Brand / company name' : isAgency ? 'Agency name' : 'Full name';
-    var namePh  = isGov ? 'e.g. Osun State Government, Lagos SUBEB' : isBrand ? 'e.g. GTBank, Flutterwave, Konga' : isAgency ? 'e.g. Insight Publicis, Noah's Ark' : 'e.g. Emeka Okafor';
+    var nameLbl = isGov ? 'Government / institution name' : isOrg ? 'Organisation name' : isBrand ? 'Brand / company name' : isAgency ? 'Agency name' : 'Full name';
+    var namePh  = isGov ? 'e.g. Osun State Government, Lagos SUBEB' : isOrg ? 'e.g. Red Cross Nigeria, University of Lagos' : isBrand ? 'e.g. GTBank, Flutterwave, Konga' : isAgency ? 'e.g. Insight Publicis' : 'e.g. Emeka Okafor';
     document.getElementById('lbl-name').childNodes[0].textContent = nameLbl;
     document.getElementById('in-name').placeholder = namePh;
     var nameSub = document.getElementById('name-sub');
@@ -592,6 +648,9 @@
       } else if (isAgency) {
         noticeIcon.textContent = '📡';
         noticeBody.textContent = 'Tell us about your agency so TruthCast can configure client intelligence, roster management, and white-label reporting.';
+      } else if (isOrg) {
+        noticeIcon.textContent = '🤝';
+        noticeBody.textContent = 'A few details about your organisation. TruthCast will watch for fake accounts, scam pages and misuse of your name using these.';
       } else {
         noticeIcon.textContent = '🏢';
         noticeBody.textContent = 'We need a few extra details to set up your Brand Intelligence dashboard. This is what TruthCast will monitor and scan on your behalf.';
@@ -664,7 +723,7 @@
     var location = document.getElementById('in-location').value.trim().substring(0, 64);
     var isBrand  = picked.type === 'brand';
     var isGov    = picked.type === 'government';
-    var isAgency = picked.type === 'agency' || picked.type === 'ngo';
+    var isAgency = picked.type === 'agency';
 
     var ok = true;
     _showHint('name',  !name);               if (!name) ok = false;
@@ -683,9 +742,9 @@
     // Collect brand-specific extras
     var industry = isBrand ? (document.getElementById('in-industry').value || '') : '';
     var peers    = isBrand ? (document.getElementById('in-peers').value.trim() || '') : '';
-    var selfDesc = isBrand
+    var selfDesc = (picked.org ? 'Organisation. ' : '') + (isBrand
       ? ((industry ? 'Industry: ' + industry + '. ' : '') + (picked.self_description || ''))
-      : (picked.self_description || '');
+      : (picked.self_description || ''));
 
     // Collect social links (drop rows with no URL)
     var socials = [];
@@ -777,10 +836,11 @@
       try { localStorage.setItem('tc_onboarded', 'true'); } catch(_) {}
       label.innerHTML = '<span class="spin"></span> Opening your dashboard…';
       var bust = Date.now();
-      // Gov and agency go straight to dashboard regardless of stage
-      var dest = (isGov || isAgency || picked.stage !== 'starter')
-        ? ('dashboard.html?v=' + bust)
-        : ('starter.html?v=' + bust);
+      // Starters get starter.html; every other choice opens dashboard.html,
+      // which shows the brand / agency / government / people view by type.
+      var dest = picked.dashboard === 'starter'
+        ? ('starter.html?v=' + bust)
+        : ('dashboard.html?v=' + bust);
       window.location.href = dest;
     } catch (e) {
       errBanner.textContent = 'Connection error. Please check your network and try again.';
