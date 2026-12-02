@@ -1,0 +1,27 @@
+# TruthCast — https://www.truthcast.io
+User-agent: *
+Allow: /
+
+# Signed-in app and sign-up flow
+Disallow: /dashboard.html
+Disallow: /starter.html
+Disallow: /starter
+Disallow: /onboarding.html
+Disallow: /login.html
+Disallow: /report
+Disallow: /report.html
+Disallow: /payment/
+
+# Old demos and internal pages
+Disallow: /agency-demo.html
+Disallow: /agency-roster-demo.html
+Disallow: /brand-demo.html
+Disallow: /dfi-demo.html
+Disallow: /gov-demo.html
+Disallow: /gov-badge.html
+Disallow: /gov-launch.html
+Disallow: /passport-demo.html
+Disallow: /sample-report.html
+Disallow: /starter-demo.html
+
+Sitemap: https://www.truthcast.io/sitemap.xml
