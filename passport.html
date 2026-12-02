@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>TruthCast Credibility Passport</title>
-  <meta name="description" content="A verified TruthCast Credibility Passport. Real audience reach, fact-checked content, and a trust score backed by evidence — built for sponsors, journalists, and brand teams.">
+  <meta name="description" content="A TruthCast Credibility Passport: trust score, content themes and platforms, with account ownership confirmed by a code in the creator's bio. Built for sponsors, journalists and brand teams.">
   <meta property="og:title" content="TruthCast Credibility Passport">
-  <meta property="og:description" content="Verified creator credentials backed by real fact-check evidence.">
+  <meta property="og:description" content="Creator passport by TruthCast. Verified means the creator proved they own their account.">
   <meta property="og:image" content="https://truthcast.io/og-image.png">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:image" content="https://truthcast.io/og-image.png">
@@ -123,7 +123,7 @@
       background: linear-gradient(90deg, transparent, rgba(200,241,53,.25), transparent);
     }
     /* Watermark — TRUTHCAST diagonal */
-    .card::after {
+    .card.own-ok::after {
       content: 'TRUTHCAST · VERIFIED';
       position: absolute; top: 20px; right: -52px;
       transform: rotate(45deg);
@@ -246,6 +246,7 @@
       border: 1px solid rgba(200,241,53,.2);
       text-transform: uppercase;
     }
+    .tier.unverified,
     .tier.pending {
       background: rgba(255,255,255,.05); color: var(--w3); border-color: var(--bo2);
     }
@@ -466,9 +467,9 @@
 
       <div class="grid">
         <div class="stat"><div class="stat-val em" id="p-grade">—</div><div class="stat-lbl">Grade</div></div>
-        <div class="stat"><div class="stat-val em" id="p-verified">—</div><div class="stat-lbl">Verified Claims</div></div>
-        <div class="stat"><div class="stat-val" id="p-false">—</div><div class="stat-lbl">False Claims</div></div>
-        <div class="stat"><div class="stat-val" id="p-total">—</div><div class="stat-lbl">Total Analysed</div></div>
+        <div class="stat"><div class="stat-val" id="p-own">—</div><div class="stat-lbl">Account ownership</div></div>
+        <div class="stat"><div class="stat-val" id="p-own-on">—</div><div class="stat-lbl">Ownership proven on</div></div>
+        <div class="stat"><div class="stat-val" id="p-plat-n">—</div><div class="stat-lbl">Platforms</div></div>
       </div>
 
       <div class="section-block" id="p-topics-wrap" style="display:none">
@@ -477,7 +478,7 @@
       </div>
 
       <div class="section-block" id="p-platforms-wrap" style="display:none">
-        <div class="block-label">Verified Platforms</div>
+        <div class="block-label">Platforms</div>
         <div class="chips" id="p-chips"></div>
       </div>
 
@@ -489,12 +490,12 @@
 
       <div class="footer">
         <span class="passport-id" id="p-passport-id">TC-——————</span>
-        <span>Verified by <a href="https://truthcast.io" target="_blank" rel="noopener">truthcast.io</a></span>
+        <span>Issued by <a href="https://truthcast.io" target="_blank" rel="noopener">truthcast.io</a></span>
       </div>
     </div>
 
     <p class="legal">
-      This passport reflects the creator's last verified scan. Sponsors and partners can confirm authenticity at <a href="https://truthcast.io" target="_blank" rel="noopener">truthcast.io</a> — every score is backed by evidence-based fact-checking. Updated continuously as the creator publishes.
+      <span id="p-legal-own">"Verified" means this creator proved they own their account by adding a private TruthCast code to its bio.</span> It isn't an endorsement of their content. The trust score comes from the creator's latest TruthCast scan and updates as they publish. Check any passport at <a href="https://truthcast.io" target="_blank" rel="noopener">truthcast.io</a>.
     </p>
   </div>
 
@@ -503,6 +504,7 @@
   <script>
     var API = 'https://truthcast-production.up.railway.app';
     var _passportName = '';
+    var _passportOwn = false;
 
     function getHandle() {
       var q = new URLSearchParams(window.location.search);
@@ -558,7 +560,7 @@
 
     function passportShare() {
       var url = window.location.href;
-      var text = (_passportName ? _passportName + ' — ' : '') + 'verified by TruthCast';
+      var text = (_passportName ? _passportName + ' — ' : '') + (_passportOwn ? 'TruthCast passport, account ownership verified' : 'TruthCast passport');
       if (navigator.share) {
         navigator.share({ title: 'TruthCast Credibility Passport', text: text, url: url })
           .catch(function(){ passportCopyLink(); });
@@ -578,11 +580,22 @@
       document.getElementById('p-location').textContent = d.location || 'Global';
       document.getElementById('p-issued').textContent = timeAgo(d.issued_at);
 
-      // Tier
+      // Tier: "Verified" = the creator proved account ownership (bio code)
       var isPending = (d.status === 'pending') || d.score == null;
+      var own = !!d.ownership_verified;
+      _passportOwn = own;
       var tierEl = document.getElementById('p-tier');
-      tierEl.textContent = (d.tier || (isPending ? 'Pending' : 'Verified')).toUpperCase();
-      tierEl.className = 'tier ' + (d.status || '');
+      tierEl.textContent = (own ? '✓ Verified' : 'Not yet verified').toUpperCase();
+      tierEl.className = 'tier ' + (own ? 'verified' : 'unverified');
+      tierEl.title = own ? 'This creator proved they own their account with a code in its bio.' : "This creator hasn't proved they own the account yet.";
+      document.getElementById('passport-card').classList.toggle('own-ok', own);
+      var PLAT = { youtube:'YouTube', instagram:'Instagram', twitter:'X', x:'X', tiktok:'TikTok', linkedin:'LinkedIn', facebook:'Facebook' };
+      var ownEl = document.getElementById('p-own');
+      ownEl.textContent = own ? 'Verified' : 'Not yet';
+      ownEl.className = 'stat-val ' + (own ? 'em' : '');
+      document.getElementById('p-own-on').textContent = own ? (PLAT[(d.ownership_platform || '').toLowerCase()] || d.ownership_platform || '—') : '—';
+      document.getElementById('p-plat-n').textContent = (d.platforms || []).length || '—';
+      if (!own) document.getElementById('p-legal-own').textContent = "This creator hasn't yet proved they own their account. Once they add their private TruthCast code to their bio, this passport shows Verified.";
 
       // Founder badge
       if (d.is_founding_member) {
@@ -591,7 +604,7 @@
         if (d.founding_number) fnNumEl.textContent = '#' + String(d.founding_number).padStart(3, '0');
         fnNode.style.display = 'inline-flex';
         document.getElementById('brand-tag').textContent = '★ Founding Member';
-        document.getElementById('eyebrow-text').textContent = 'FOUNDING MEMBER · VERIFIED';
+        document.getElementById('eyebrow-text').textContent = own ? 'FOUNDING MEMBER · VERIFIED' : 'FOUNDING MEMBER';
       }
 
       // Score ring + count-up
@@ -619,16 +632,10 @@
       document.getElementById('p-narrative').textContent =
         d.narrative ||
         (isPending
-          ? "This creator hasn't completed a verification scan yet. Once they do, this passport updates with their evidence-backed score."
-          : 'Score backed by evidence-based fact-checking across every analysed claim.');
+          ? "This creator hasn't run their first scan yet. Once they do, this passport shows their trust score."
+          : "Trust score from the creator's latest TruthCast scan.");
 
       document.getElementById('p-grade').textContent = d.grade || '—';
-      document.getElementById('p-verified').textContent = d.verified_claims != null ? d.verified_claims : '—';
-      var falseEl = document.getElementById('p-false');
-      falseEl.textContent = d.false_claims != null ? d.false_claims : '—';
-      if (d.false_claims > 0) falseEl.classList.add('red');
-      else if (d.false_claims === 0) falseEl.classList.add('em');
-      document.getElementById('p-total').textContent = d.total_claims != null ? d.total_claims : '—';
 
       // Topics
       if (d.top_topics && d.top_topics.length) {
@@ -648,7 +655,7 @@
       }
 
       document.getElementById('p-passport-id').textContent = d.passport_id || 'TC-——————';
-      document.title = _passportName + ' — TruthCast Verified';
+      document.title = _passportName + (own ? ' — TruthCast Verified' : ' — TruthCast Passport');
     }
 
     function _escapeHtml(s) {
